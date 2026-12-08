@@ -14,7 +14,8 @@
   in {
     devShells.${system}.default = pkgs.mkShell {
       buildInputs = with pkgs; [
-       godotPackages_4_7.godot 
+       godotPackages_4_7.godot
+       gdscript-formatter
       ];
 
       nativeBuildInputs = [pkgs.pkg-config];
