@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dyw1p4trt5ndl"]
+
+[ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="1_uuuy0"]
+[ext_resource type="Script" uid="uid://bvs6ps0bqj7tc" path="res://gd_camera_3d.gd" id="2_twlhw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wq7lk"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtrhv"]
+size = Vector3(60, 2, 60)
+
+[node name="Node3D" type="Node3D" unique_id=199565582]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1239774681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+physics_material_override = SubResource("PhysicsMaterial_wq7lk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=489986852]
+shape = SubResource("BoxShape3D_wq7lk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1969109294]
+mesh = SubResource("BoxMesh_vtrhv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1446719422]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 19, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1487543600 node_paths=PackedStringArray("player")]
+physics_interpolation_mode = 2
+script = ExtResource("2_twlhw")
+player = NodePath("../CharacterBody3D")
+
+[node name="CharacterBody3D" parent="." unique_id=1207697515 instance=ExtResource("1_uuuy0")]
