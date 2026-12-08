@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="1-Bit Jam"
+run/main_scene="uid://cd5cgs5fgvha7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
