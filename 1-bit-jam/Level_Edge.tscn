@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://nvtrsfa580xe"]
+
+[ext_resource type="Script" uid="uid://dtommhfjwsu71" path="res://Level_Edge.gd" id="1_8tqko"]
+
+[node name="Level_Edge" type="Line2D" unique_id=2020809964]
+script = ExtResource("1_8tqko")

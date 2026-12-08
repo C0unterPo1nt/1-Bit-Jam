@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dxqhsdo2orqwx"]
+
+[ext_resource type="PackedScene" uid="uid://bxk5mhhflbx3v" path="res://Desination_Node.tscn" id="1_ttd1e"]
+[ext_resource type="PackedScene" uid="uid://nvtrsfa580xe" path="res://Level_Edge.tscn" id="2_jahtd"]
+
+[node name="Minimap" type="Control" unique_id=1606864362]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Desination_Node" parent="." unique_id=359309864 instance=ExtResource("1_ttd1e")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 305.0
+offset_top = 142.0
+offset_right = 405.0
+offset_bottom = 242.0
+
+[node name="Desination_Node2" parent="." unique_id=1687633983 instance=ExtResource("1_ttd1e")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 756.0
+offset_top = 243.0
+offset_right = 856.0
+offset_bottom = 343.0
+
+[node name="Level_Edge" parent="." unique_id=2020809964 node_paths=PackedStringArray("point1", "point2") instance=ExtResource("2_jahtd")]
+point1 = NodePath("../Desination_Node")
+point2 = NodePath("../Desination_Node2")

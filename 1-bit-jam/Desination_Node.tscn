@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxk5mhhflbx3v"]
+
+[node name="Desination_Node" type="Button" unique_id=359309864]
+custom_minimum_size = Vector2(100, 100)
+anchors_preset = -1
+anchor_right = 0.087000005
+anchor_bottom = 0.15400001
+offset_right = -92.22401
+offset_bottom = -91.79201
+offset_transform_enabled = true
