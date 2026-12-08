@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://hmsddxuugvqr"]
+
+[ext_resource type="Script" uid="uid://cgbe86508diva" path="res://gd_player.gd" id="1_k7dw5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mqypj"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1207697515]
+script = ExtResource("1_k7dw5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1897422751]
+shape = SubResource("CapsuleShape3D_mqypj")
