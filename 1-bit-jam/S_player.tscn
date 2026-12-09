@@ -1,11 +1,24 @@
 [gd_scene format=3 uid="uid://hmsddxuugvqr"]
 
-[ext_resource type="Script" uid="uid://cgbe86508diva" path="res://gd_player.gd" id="1_k7dw5"]
+[ext_resource type="Script" uid="uid://bq08g73ki5gpk" path="res://Sc_player.gd" id="1_k7dw5"]
+
+[sub_resource type="Curve" id="Curve_k7dw5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.105000004, 0.23595512), 0.0, 0.0, 0, 0, Vector2(0.29000002, 0.6292135), 2.3876407, 2.3876407, 0, 0, Vector2(0.45999998, 0.82022476), 0.0, 0.0, 0, 0, Vector2(0.65, 0.64044946), -2.3876407, -2.3876407, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="Curve" id="Curve_qatlu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.27499998, 0.39325845), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mqypj"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1207697515]
 script = ExtResource("1_k7dw5")
+accel_curve = SubResource("Curve_k7dw5")
+drag_curve = SubResource("Curve_qatlu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1897422751]
 shape = SubResource("CapsuleShape3D_mqypj")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=584215953]
+physics_interpolation_mode = 2

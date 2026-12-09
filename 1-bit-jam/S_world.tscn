@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://dyw1p4trt5ndl"]
 
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="1_63f1x"]
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="1_uuuy0"]
-[ext_resource type="Script" uid="uid://bvs6ps0bqj7tc" path="res://gd_camera_3d.gd" id="2_twlhw"]
+[ext_resource type="Script" uid="uid://467crro7jan0" path="res://Sc_velocity_monitor.gd" id="5_dojj6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wq7lk"]
-size = Vector3(60, 2, 60)
+size = Vector3(60, 2, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlon2"]
+albedo_texture = ExtResource("1_63f1x")
+texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_vtrhv"]
-size = Vector3(60, 2, 60)
+material = SubResource("StandardMaterial3D_vlon2")
+size = Vector3(60, 2, 500)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 
@@ -27,9 +33,19 @@ mesh = SubResource("BoxMesh_vtrhv")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 19, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1487543600 node_paths=PackedStringArray("player")]
-physics_interpolation_mode = 2
-script = ExtResource("2_twlhw")
-player = NodePath("../CharacterBody3D")
-
 [node name="CharacterBody3D" parent="." unique_id=1207697515 instance=ExtResource("1_uuuy0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5671377, 0)
+
+[node name="UserInterface" type="Control" parent="." unique_id=251719283]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VelocityMonitor" type="Label" parent="UserInterface" unique_id=353076138 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0.00 m/s"
+script = ExtResource("5_dojj6")
+player = NodePath("../../CharacterBody3D")
