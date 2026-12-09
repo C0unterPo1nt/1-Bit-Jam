@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://baneoeewhob7f" path="res://Materials/Sc_DitherHelper.gd" id="1_d4oyt"]
 [ext_resource type="Script" uid="uid://b752wpvkwiye5" path="res://Materials/Sc_DitherTestScript.gd" id="1_mh1b5"]
-[ext_resource type="Shader" uid="uid://dyrnfl3sq5jaw" path="res://Materials/Sh_DitherPostprocess.gdshader" id="2_fwn08"]
-[ext_resource type="Texture2D" uid="uid://cw10yjcqyg1cm" path="res://Textures/BayerMatrix.png" id="3_mh1b5"]
-[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="4_fwn08"]
+[ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/M_NoiseWater.tres" id="2_fwn08"]
+[ext_resource type="Material" uid="uid://iu4i0t5g707e" path="res://Materials/M_DitherPostprocess.tres" id="4_mh1b5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
 
@@ -15,22 +14,10 @@
 [sub_resource type="SphereMesh" id="SphereMesh_7ya0v"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
+material = ExtResource("2_fwn08")
 
 [sub_resource type="Environment" id="Environment_fwn08"]
 background_mode = 1
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ya0v"]
-shader = ExtResource("2_fwn08")
-shader_parameter/bayer_matrix = ExtResource("3_mh1b5")
-shader_parameter/noise_texture = ExtResource("4_fwn08")
-shader_parameter/bayer_or_blue = false
-shader_parameter/cylinder_or_cube = false
-shader_parameter/dither_int = 20.0
-shader_parameter/noise_scale = 8.0
-shader_parameter/cam_basis = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
-shader_parameter/cam_fov = 0.0
-shader_parameter/cam_aspect_ratio = 1.777
-shader_parameter/cam_half_angle = 0.75
 
 [node name="SDitherTest" type="Node3D" unique_id=1348830971]
 script = ExtResource("1_mh1b5")
@@ -72,7 +59,7 @@ dither_rect = NodePath("../CanvasLayer/ColorRect")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=99724441]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1264239187]
-material = SubResource("ShaderMaterial_7ya0v")
+material = ExtResource("4_mh1b5")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -118,7 +118,7 @@ void fragment() {
 	
 	
 	// 1-bit dither by how bright each pixel is
-	float luma = dot(col, vec3(0.299, 0.587, 0.114)); // the secret luminance formula
+	float luma = dot(col, vec3(0.299, 0.587, 0.114)) - 0.00001; // the secret luminance formula
 	// https://stackoverflow.com/questions/596216/formula-to-determine-perceived-brightness-of-rgb-color
 	// please can we not get into this https://www.youtube.com/watch?v=fv-wlo8yVhk
 	
