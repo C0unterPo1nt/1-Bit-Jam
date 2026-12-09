@@ -3,7 +3,11 @@ uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_n
 uniform sampler2D bayer_matrix : source_color, filter_nearest, repeat_enable;
 uniform sampler2D noise_texture : source_color, filter_nearest, repeat_enable;
 // https://github.com/Madalaski/ObraDinnTutorial
-// inspired by that but needed to understand in order to convert to godot
+// inspired by that but heavily modified to convert to godot
+// the actual dev posting about obra dinn
+// https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742
+// god i meant to use acerola dithering but that only works in 2D
+// https://github.com/GarrettGunnell/AcerolaFX/blob/main/Shaders/AcerolaFX_Dither.fx
 
 uniform bool bayer_or_blue = true;
 uniform bool cylinder_or_cube = true;
@@ -42,10 +46,8 @@ vec2 cubeProject(vec3 dir) {
     else {
         uvCoords = dir.xz; // Y axis
     }
-
     return uvCoords;
 }
-
 
 void vertex() {
 	// Called for every vertex the material is visible on.
@@ -60,11 +62,6 @@ void fragment() {
 	ivec2 size_sub = size / subdivisions;
 	vec2 new_uv = SCREEN_UV * vec2(size_sub);
 	vec2 new_uv_scaled = vec2(ivec2(new_uv)) / vec2(size_sub);
-	
-	// god i meant to use acerola dithering but that only works in 2D
-	// https://github.com/GarrettGunnell/AcerolaFX/blob/main/Shaders/AcerolaFX_Dither.fx
-	// steal obra dinn mapping 
-	// https://forums.tigsource.com/index.php?topic=40832.msg1363742#msg1363742
 	
 	// get view angle of this screen pixel specifically
 	// UV is [0, 1], want [-1, 1] for easier math
@@ -118,12 +115,14 @@ void fragment() {
 	
 	
 	// 1-bit dither by how bright each pixel is
-	float luma = dot(col, vec3(0.299, 0.587, 0.114)) - 0.00001; // the secret luminance formula
 	// https://stackoverflow.com/questions/596216/formula-to-determine-perceived-brightness-of-rgb-color
 	// please can we not get into this https://www.youtube.com/watch?v=fv-wlo8yVhk
+	float luma = dot(col, vec3(0.299, 0.587, 0.114)); // the secret luminance formula
+	
+	float luma_adj = (luma - 0.0001) * 1.001; // make black and white absolute
 	
 	// thresh by the luminance against the bayer matrix
-	float dithered = step(threshold, luma);
+	float dithered = step(threshold, luma_adj);
 	COLOR = vec4(vec3(dithered), 1.0);
 	
 	// test for looking at scene

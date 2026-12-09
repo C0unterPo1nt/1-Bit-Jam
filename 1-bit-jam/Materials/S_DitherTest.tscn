@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b752wpvkwiye5" path="res://Materials/Sc_DitherTestScript.gd" id="1_mh1b5"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/M_NoiseWater.tres" id="2_fwn08"]
 [ext_resource type="Material" uid="uid://iu4i0t5g707e" path="res://Materials/M_DitherPostprocess.tres" id="4_mh1b5"]
+[ext_resource type="Shader" uid="uid://cq6psn48cynis" path="res://Materials/S_DitherQuad.gdshader" id="5_mh1b5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
 
@@ -18,6 +19,15 @@ material = ExtResource("2_fwn08")
 
 [sub_resource type="Environment" id="Environment_fwn08"]
 background_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgcy2"]
+render_priority = 0
+shader = ExtResource("5_mh1b5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_7ya0v"]
+material = SubResource("ShaderMaterial_xgcy2")
+flip_faces = true
+size = Vector2(2, 2)
 
 [node name="SDitherTest" type="Node3D" unique_id=1348830971]
 script = ExtResource("1_mh1b5")
@@ -50,6 +60,11 @@ light_energy = 3.059
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2008181675]
 environment = SubResource("Environment_fwn08")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=464278344]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_7ya0v")
 
 [node name="CameraHelper" type="Node" parent="." unique_id=728320596 node_paths=PackedStringArray("camera", "dither_rect")]
 script = ExtResource("1_d4oyt")
