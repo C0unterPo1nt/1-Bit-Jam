@@ -2,6 +2,7 @@ extends Node
 
 @export var camera: Camera3D
 @export var dither_rect: ColorRect
+@export var dither_rect2: MeshInstance2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -11,9 +12,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if not camera or not dither_rect:
+	if not camera or not dither_rect or not dither_rect2:
 		return
-	var mat := dither_rect.material as ShaderMaterial
+	#var mat := dither_rect.material as ShaderMaterial
+	var mat := dither_rect2.material as ShaderMaterial
 	if mat:
 		# if there was a way to get these in the shader i would. but godot is tupid
 		mat.set_shader_parameter("cam_basis", camera.global_basis)
