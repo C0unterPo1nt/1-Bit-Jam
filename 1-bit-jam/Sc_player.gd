@@ -20,12 +20,11 @@ var state := GROUNDED:
 				wall_run_trajectory = wall_plane.project(velocity)
 				wall_run_trajectory.y = 0
 				wall_run_trajectory = wall_run_trajectory.normalized()
-				#velocity = wall_plane.project(velocity).normalized() * velocity.length()
 		state = new_state
-var input_accel := 30.0
+var input_accel := 80.0
 var speed_limit := 60.0
 var jump_velocity := Vector3.UP * 10.0
-var wall_kick_velocity := 5.0
+var wall_kick_velocity := 10.0
 var drag_coefficient := 20.0
 var wall_run_trajectory: Vector3
 var wall_normal: Vector3
@@ -92,11 +91,11 @@ func gravity(delta: float):
 
 
 func drag(delta: float):
-	if input_direction.length_squared() == 0:
-		velocity = velocity.move_toward(
-			Vector3.ZERO,
-			drag_coefficient * drag_curve.sample_baked(progress_to_speed_limit()) * delta,
-		)
+	#if input_direction.length_squared() == 0:
+	velocity = velocity.move_toward(
+		Vector3.ZERO,
+		drag_coefficient * drag_curve.sample_baked(progress_to_speed_limit()) * delta,
+	)
 
 
 func accelerate_wall(delta: float):
