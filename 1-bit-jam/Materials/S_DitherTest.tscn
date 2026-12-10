@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://baneoeewhob7f" path="res://Materials/Sc_DitherHelper.gd" id="1_d4oyt"]
 [ext_resource type="Script" uid="uid://b752wpvkwiye5" path="res://Materials/Sc_DitherTestScript.gd" id="1_mh1b5"]
-[ext_resource type="Shader" uid="uid://dyrnfl3sq5jaw" path="res://Materials/Sh_DitherPostprocess.gdshader" id="2_fwn08"]
-[ext_resource type="Texture2D" uid="uid://cw10yjcqyg1cm" path="res://Textures/BayerMatrix.png" id="3_mh1b5"]
-[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="4_fwn08"]
+[ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/M_NoiseWater.tres" id="2_fwn08"]
+[ext_resource type="Shader" uid="uid://bnvrccw6w2it2" path="res://Materials/Sh_DitherQuad.gdshader" id="3_642ic"]
+[ext_resource type="Material" uid="uid://iu4i0t5g707e" path="res://Materials/M_DitherPostprocess.tres" id="4_mh1b5"]
+[ext_resource type="Texture2D" uid="uid://cw10yjcqyg1cm" path="res://Textures/BayerMatrix.png" id="4_oyvlw"]
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="5_fg8of"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
 
@@ -15,22 +17,29 @@
 [sub_resource type="SphereMesh" id="SphereMesh_7ya0v"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
+material = ExtResource("2_fwn08")
 
 [sub_resource type="Environment" id="Environment_fwn08"]
 background_mode = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ya0v"]
-shader = ExtResource("2_fwn08")
-shader_parameter/bayer_matrix = ExtResource("3_mh1b5")
-shader_parameter/noise_texture = ExtResource("4_fwn08")
-shader_parameter/bayer_or_blue = false
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgcy2"]
+render_priority = 0
+shader = ExtResource("3_642ic")
+shader_parameter/bayer_matrix = ExtResource("4_oyvlw")
+shader_parameter/noise_texture = ExtResource("5_fg8of")
+shader_parameter/bayer_or_blue = true
 shader_parameter/cylinder_or_cube = false
-shader_parameter/dither_int = 20.0
-shader_parameter/noise_scale = 8.0
+shader_parameter/dither_int = 61.015
+shader_parameter/noise_scale = 14.905
 shader_parameter/cam_basis = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
 shader_parameter/cam_fov = 0.0
 shader_parameter/cam_aspect_ratio = 1.777
 shader_parameter/cam_half_angle = 0.75
+
+[sub_resource type="QuadMesh" id="QuadMesh_7ya0v"]
+material = SubResource("ShaderMaterial_xgcy2")
+flip_faces = true
+size = Vector2(2, 2)
 
 [node name="SDitherTest" type="Node3D" unique_id=1348830971]
 script = ExtResource("1_mh1b5")
@@ -53,7 +62,7 @@ mesh = SubResource("CylinderMesh_7ya0v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1574662, 0, -5.8254)
 mesh = SubResource("SphereMesh_7ya0v")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D" unique_id=521668924]
+[node name="Floor" type="MeshInstance3D" parent="Node3D" unique_id=521668924]
 transform = Transform3D(5.745, 0, 0, 0, 5.745, 0, 0, 0, 5.745, 0, -0.9247205, -5.139393)
 mesh = SubResource("PlaneMesh_7ya0v")
 
@@ -61,18 +70,25 @@ mesh = SubResource("PlaneMesh_7ya0v")
 transform = Transform3D(0.8624079, -0.006366577, 0.50617397, -0.45056686, 0.44613013, 0.7732771, -0.23074257, -0.8949455, 0.38187757, 3.4075801, 3.4267697, 0)
 light_energy = 3.059
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2008181675]
-environment = SubResource("Environment_fwn08")
-
 [node name="CameraHelper" type="Node" parent="." unique_id=728320596 node_paths=PackedStringArray("camera", "dither_rect")]
 script = ExtResource("1_d4oyt")
 camera = NodePath("../Camera3D")
 dither_rect = NodePath("../CanvasLayer/ColorRect")
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2008181675]
+environment = SubResource("Environment_fwn08")
+
+[node name="PostProcessQuad" type="MeshInstance3D" parent="Camera3D" unique_id=464278344]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_7ya0v")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=99724441]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1264239187]
-material = SubResource("ShaderMaterial_7ya0v")
+visible = false
+material = ExtResource("4_mh1b5")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
