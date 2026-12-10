@@ -15,9 +15,7 @@ func Link_Target_Destinations():
 			if Minimap_Item.global_position.distance_to(global_position) < Link_Tolerance:
 				Target_Destinations.append(Minimap_Item)
 	for Current_Destination in Target_Destinations:
-		if Existing_Destinations.has(Current_Destination):
-			pass
-		else:
+		if !Existing_Destinations.has(Current_Destination):
 			var New_Edge = Edge_Object_Reference.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 			if get_parent() != null:
 				get_parent().add_child(New_Edge, true)
