@@ -13,8 +13,12 @@ var input_direction := Vector3.ZERO
 
 var state := GROUNDED:
 	set(new_state):
+		match state:
+			WALL_RUN:
+				gravity_coefficient = 1.0
 		match new_state:
 			WALL_RUN:
+				gravity_coefficient = 0.7
 				wall_normal = get_wall_normal()
 				var wall_plane = Plane(wall_normal)
 				wall_run_trajectory = wall_plane.project(velocity)
@@ -30,6 +34,7 @@ var wall_run_trajectory: Vector3
 var wall_normal: Vector3
 var min_wall_run_velocity := 1.0
 var wall_rejection_speed := 2.0
+var gravity_coefficient := 1.0
 
 
 func _ready() -> void:
@@ -62,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				state = GROUNDED
 				return
-			if velocity.length() < min_wall_run_velocity:
+			if Plane(Vector3.UP).project(velocity).length() < min_wall_run_velocity:
 				state = IN_AIR
 				velocity += wall_normal * wall_rejection_speed
 			drag(delta)
@@ -100,11 +105,10 @@ func progress_to_speed_limit():
 
 
 func gravity(delta: float):
-	velocity += get_gravity() * delta
+	velocity += gravity_coefficient * get_gravity() * delta
 
 
 func drag(delta: float):
-	#if input_direction.length_squared() == 0:
 	velocity = velocity.move_toward(
 		Vector3.ZERO,
 		drag_coefficient * drag_curve.sample_baked(progress_to_speed_limit()) * delta,
