@@ -32,6 +32,11 @@ var min_wall_run_velocity := 1.0
 var wall_rejection_speed := 2.0
 
 
+func _ready() -> void:
+	Console.console_opened.connect(disable_process)
+	Console.console_closed.connect(enable_process)
+
+
 func _physics_process(delta: float) -> void:
 	handle_move_input()
 	match state:
@@ -76,6 +81,14 @@ func _input(event: InputEvent) -> void:
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
+
+
+func disable_process():
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func enable_process():
+	process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func snap_to_wall():
