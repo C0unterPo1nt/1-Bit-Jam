@@ -2,17 +2,37 @@
 
 [ext_resource type="Script" uid="uid://baneoeewhob7f" path="res://Materials/Sc_DitherHelper.gd" id="1_d4oyt"]
 [ext_resource type="Script" uid="uid://b752wpvkwiye5" path="res://Materials/Sc_DitherTestScript.gd" id="1_mh1b5"]
+[ext_resource type="Shader" uid="uid://cmjqd26a50m2m" path="res://Materials/Sh_Osc.gdshader" id="2_fg8of"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/M_NoiseWater.tres" id="2_fwn08"]
+[ext_resource type="Material" uid="uid://dwpari4j0j71l" path="res://Materials/M_Outline.tres" id="2_k6e17"]
 [ext_resource type="Shader" uid="uid://bnvrccw6w2it2" path="res://Materials/Sh_DitherQuad.gdshader" id="3_642ic"]
+[ext_resource type="Shader" uid="uid://b1cprh4xsynb1" path="res://Materials/Sh_Rising.gdshader" id="3_qiseo"]
 [ext_resource type="Material" uid="uid://iu4i0t5g707e" path="res://Materials/M_DitherPostprocess.tres" id="4_mh1b5"]
 [ext_resource type="Texture2D" uid="uid://cw10yjcqyg1cm" path="res://Textures/BayerMatrix.png" id="4_oyvlw"]
 [ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="5_fg8of"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
+material = ExtResource("2_k6e17")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dukow"]
+render_priority = 0
+shader = ExtResource("2_fg8of")
+shader_parameter/scale = 100.0
+shader_parameter/rate = 5.0
+shader_parameter/intensity = 0.32
 
 [sub_resource type="BoxMesh" id="BoxMesh_7ya0v"]
+material = SubResource("ShaderMaterial_dukow")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fg8of"]
+render_priority = 0
+shader = ExtResource("3_qiseo")
+shader_parameter/noise_texture = ExtResource("5_fg8of")
+shader_parameter/scale = 5.0
+shader_parameter/rate = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7ya0v"]
+material = SubResource("ShaderMaterial_fg8of")
 
 [sub_resource type="SphereMesh" id="SphereMesh_7ya0v"]
 
@@ -51,15 +71,15 @@ transform = Transform3D(0.98742145, 0.15811022, 0, -0.15811022, 0.98742145, 0, 0
 mesh = SubResource("CapsuleMesh_7ya0v")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=2109510973]
-transform = Transform3D(0.5746962, -0.03797635, 0.8174853, 0.6499492, -0.58581835, -0.48413166, 0.4972834, 0.8095525, -0.3119849, 2.0873842, 0, -4.470432)
+transform = Transform3D(0.5746962, -0.03797635, 0.8174853, 0.6499492, -0.58581835, -0.48413166, 0.4972834, 0.8095525, -0.3119849, -1.205601, 0, -4.470432)
 mesh = SubResource("BoxMesh_7ya0v")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=1705648270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6601875, 0, -8.158742)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3680549, 0, -4.59738)
 mesh = SubResource("CylinderMesh_7ya0v")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D" unique_id=2114896393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1574662, 0, -5.8254)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6108885, 0, -5.8254)
 mesh = SubResource("SphereMesh_7ya0v")
 
 [node name="Floor" type="MeshInstance3D" parent="Node3D" unique_id=521668924]
@@ -79,15 +99,14 @@ dither_rect = NodePath("../CanvasLayer/ColorRect")
 environment = SubResource("Environment_fwn08")
 
 [node name="PostProcessQuad" type="MeshInstance3D" parent="Camera3D" unique_id=464278344]
+visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_7ya0v")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=99724441]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1264239187]
-visible = false
 material = ExtResource("4_mh1b5")
 anchors_preset = 15
 anchor_right = 1.0

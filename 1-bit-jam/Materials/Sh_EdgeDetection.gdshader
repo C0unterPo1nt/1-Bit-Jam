@@ -23,7 +23,8 @@ void fragment() {
     float base_depth = depth * 4.0;
     float max_depth_difference = base_depth * 0.1;
     
-    float minDot = 10.0;
+    float min_dot = 10.0;
+	float new_dot = 10.0;
     
     for (int i = 0; i < kernel_size; ++i) {
         // for x
@@ -36,19 +37,19 @@ void fragment() {
                 vec2(1.0, 1.0)
             );
             
-            float newdot = dot(world_normal, texture(screen_texture, uvs).xyz);
+            new_dot = dot(world_normal, texture(screen_texture, uvs).xyz);
             float sampleDepth = texture(depth_texture, uvs).r;
             
             //if (abs(sampleDepth - base_depth) > max_depth_difference) 
             //{
-            //    minDot = 0.0;
+            //    min_dot = 0.0;
             //}
             
             // If smaller than our current value
-            if (newdot < minDot)
+            if (new_dot < min_dot)
             {
                 // Use the new value
-                minDot = newdot;
+                min_dot = new_dot;
             }
     }
 }
