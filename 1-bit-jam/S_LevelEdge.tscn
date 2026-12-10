@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://nvtrsfa580xe"]
 
-[ext_resource type="Script" uid="uid://dtommhfjwsu71" path="res://Level_Edge.gd" id="1_8tqko"]
+[ext_resource type="Script" uid="uid://dtommhfjwsu71" path="res://Sc_LevelEdge.gd" id="1_8tqko"]
 
 [node name="Level_Edge" type="Button" unique_id=1384410766]
 offset_right = 8.0

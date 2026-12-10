@@ -4,7 +4,7 @@ extends Button
 
 @export_tool_button("Link_Nearby_Destinations") var Link_Action = Link_Target_Destinations
 
-@export var Edge_Object_Reference:PackedScene = preload("res://Level_Edge.tscn") 
+@export var Edge_Object_Reference:PackedScene = preload("res://S_LevelEdge.tscn") 
 @export var Target_Destinations: Array[Button] = []
 @export var Link_Tolerance = 300
 @export var Existing_Destinations = []

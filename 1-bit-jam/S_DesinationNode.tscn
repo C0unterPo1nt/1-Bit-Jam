@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxk5mhhflbx3v"]
 
-[ext_resource type="Script" uid="uid://blni75jsl22id" path="res://Desination_Node.gd" id="1_72eld"]
+[ext_resource type="Script" uid="uid://blni75jsl22id" path="res://Sc_DesinationNode.gd" id="1_72eld"]
 
 [node name="Desination_Node" type="Button" unique_id=359309864]
 offset_right = 50.0
