@@ -1,0 +1,117 @@
+{
+    "start_year": 1969.0,
+    "nodes": [
+        {
+            "short_name": "UCLA",
+            "appear_year": 1969.0,
+            "long_name": "University of California Los Angeles",
+            "connections": [
+                "SRI",
+                "UCSB",
+                "RAND",
+                "STANFORD"
+            ]
+        },
+        {
+            "short_name": "SRI",
+            "appear_year": 1969.0,
+            "long_name": "Stanford Research Institute",
+            "connections": [
+                "UCLA",
+                "UCSB",
+                "UTAH",
+                "AMES"
+            ]
+        },
+        {
+            "short_name": "UCSB",
+            "appear_year": 1969.1,
+            "long_name": "University of California Santa Barbara",
+            "connections": [
+                "SRI",
+                "UCLA"
+            ]
+        },
+        {
+            "short_name": "UTAH",
+            "appear_year": 1969.2,
+            "long_name": "University of Utah",
+            "connections": [
+                "SRI",
+                "SDC",
+                "ILLINOIS"
+            ]
+        },
+        {
+            "short_name": "STANFORD",
+            "appear_year": 1970.0,
+            "long_name": "Stanford University",
+            "connections": [
+                "AMES",
+                "UCLA"
+            ]
+        },
+        {
+            "short_name": "AMES",
+            "appear_year": 1970.1,
+            "long_name": "NASA Ames Research Center",
+            "connections": [
+                "SRI",
+                "STANFORD"
+            ]
+        },
+        {
+            "short_name": "SDC",
+            "appear_year": 1970.3,
+            "long_name": "System Development Corporation",
+            "connections": [
+                "RAND",
+                "UTAH"
+            ]
+        },
+        {
+            "short_name": "RAND",
+            "appear_year": 1970.2,
+            "long_name": "RAND Corporation",
+            "connections": [
+                "UCLA",
+                "SDC"
+            ]
+        },
+        {
+            "short_name": "ILLINOIS",
+            "appear_year": 1970.4,
+            "long_name": "University of Illinois Urbana-Champaign",
+            "connections": [
+                "UTAH",
+                "MIT"
+            ]
+        },
+        {
+            "short_name": "CASE",
+            "appear_year": 1970.7,
+            "long_name": "Case Western Reserve University",
+            "connections": [
+                "LL"
+            ]
+        },
+        {
+            "short_name": "LL",
+            "appear_year": 1970.6,
+            "long_name": "MIT Lincoln Laboratory",
+            "connections": [
+                "CASE",
+                "MIT"
+            ]
+        },
+        {
+            "short_name": "MIT",
+            "appear_year": 1970.5,
+            "long_name": "Massachussets Institute of Technology",
+            "connections": [
+                "LL",
+                "ILLINOIS"
+            ]
+        }
+    ]
+}
