@@ -7,7 +7,7 @@ void vertex() {
 }
 
 void fragment() {
-    vec4 currentColor = textureLod(screen_texture, SCREEN_UV, 0.0);
-    ALBEDO = currentColor.rgb * vec3(10.0, 0.0, 0.0);
+    vec4 current_color = textureLod(screen_texture, SCREEN_UV, 0.0);
+    ALBEDO = current_color.rgb * vec3(10.0, 0.0, 0.0);
     ALPHA = 1.0;
 }

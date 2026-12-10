@@ -8,10 +8,10 @@
 shader = ExtResource("1_0b5j1")
 shader_parameter/bayer_matrix = ExtResource("2_up8l2")
 shader_parameter/noise_texture = ExtResource("3_55q14")
-shader_parameter/bayer_or_blue = false
+shader_parameter/bayer_or_blue = true
 shader_parameter/cylinder_or_cube = false
-shader_parameter/dither_int = 20.0
-shader_parameter/noise_scale = 8.0
+shader_parameter/dither_int = 61.015
+shader_parameter/noise_scale = 14.905
 shader_parameter/cam_basis = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
 shader_parameter/cam_fov = 0.0
 shader_parameter/cam_aspect_ratio = 1.777
