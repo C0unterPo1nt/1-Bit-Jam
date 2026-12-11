@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cdemilg0y2f1y"]
+
+[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="1_t38al"]
+[ext_resource type="PackedScene" uid="uid://dsy0h7qeonwku" path="res://Level/Platforms/S_PlatformMd.tscn" id="2_f718o"]
+
+[node name="RandToUCLA" type="Node3D" unique_id=335310705]
+
+[node name="Platform1" parent="." unique_id=1305705550 instance=ExtResource("1_t38al")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -248.94638)
+
+[node name="Obstacle" parent="." unique_id=283870642 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -623.999)
