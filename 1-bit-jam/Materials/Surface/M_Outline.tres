@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dwpari4j0j71l"]
 
-[ext_resource type="Shader" uid="uid://cnwjpc7bypaei" path="res://Materials/Sh_Outline.gdshader" id="1_4qvho"]
+[ext_resource type="Shader" uid="uid://cnwjpc7bypaei" path="res://Materials/Surface/Sh_Outline.gdshader" id="1_4qvho"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qiseo"]
 albedo_color = Color(1, 0, 1, 1)
