@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://S_obstacle.tscn" id="1_63f1x"]
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="1_uuuy0"]
-[ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_user_interface.gd" id="3_vlon2"]
+[ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_DevTools.gd" id="3_vlon2"]
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 
@@ -19,21 +19,27 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=1207697515 instance=ExtResource("1_uuuy0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5671377, 0)
 
-[node name="UserInterface" type="Control" parent="." unique_id=251719283 node_paths=PackedStringArray("player")]
+[node name="UserInterface" type="Control" parent="." unique_id=251719283]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("3_vlon2")
-player = NodePath("../Player")
 
-[node name="VelocityMonitor" type="Label" parent="UserInterface" unique_id=353076138]
-layout_mode = 0
+[node name="DevTools" type="Control" parent="UserInterface" unique_id=1354770965 node_paths=PackedStringArray("player")]
+visible = false
+anchors_preset = 0
 offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_vlon2")
+player = NodePath("../../Player")
+
+[node name="VelocityMonitor" type="Label" parent="UserInterface/DevTools" unique_id=353076138]
+layout_mode = 0
+offset_right = 66.0
 offset_bottom = 23.0
 text = "0.00 m/s"
 
-[node name="StateMonitor" type="Label" parent="UserInterface" unique_id=740662709]
+[node name="StateMonitor" type="Label" parent="UserInterface/DevTools" unique_id=740662709]
 layout_mode = 0
 offset_top = 31.0
 offset_right = 40.0
