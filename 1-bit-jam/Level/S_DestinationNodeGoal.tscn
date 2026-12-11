@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6md1c228tqv2" path="res://Sc_DestinationNodeGoal.gd" id="1_5lluu"]
 [ext_resource type="ArrayMesh" uid="uid://bi8m5vvfn4vcd" path="res://Models/OBJ/Ob_Modem.obj" id="2_27da0"]
 [ext_resource type="PackedScene" uid="uid://d34gkuwebohfc" path="res://Level/Platforms/S_DestinationPlatform.tscn" id="3_16om0"]
+[ext_resource type="ArrayMesh" uid="uid://bpbovergsrlmf" path="res://envelope.obj" id="4_33ssk"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_pjihq"]
 height = 50.0
@@ -37,5 +38,9 @@ transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 69.83605, 0)
 mesh = ExtResource("2_27da0")
 
 [node name="DestinationPlatformSRI" parent="." unique_id=1073258566 instance=ExtResource("3_16om0")]
+
+[node name="PacketMesh" type="MeshInstance3D" parent="." unique_id=516026912]
+transform = Transform3D(2.64, 0, 0, 0, 2.64, 0, 0, 0, 2.64, 0, 15.602104, 0)
+mesh = ExtResource("4_33ssk")
 
 [connection signal="body_entered" from="GoalTrigger" to="." method="_on_goal_trigger_body_entered"]

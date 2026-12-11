@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bd3tprgpq3x8b" path="res://Level/EdgeRoutes/S_StanfordToUCLA.tscn" id="1_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://cey1y7um3tb51" path="res://Level/EdgeRoutes/S_StanfordToAmes.tscn" id="2_4b8io"]
 [ext_resource type="PackedScene" uid="uid://dxqhsdo2orqwx" path="res://S_Minimap.tscn" id="3_d2dsd"]
+[ext_resource type="Script" uid="uid://bwbhxfp24vwe5" path="res://Level/Sc_DestinationNodes.gd" id="4_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://mbdkemaeeljh" path="res://S_PostProcessingNode.tscn" id="4_vlon2"]
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="5_how7q"]
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_DevTools.gd" id="6_d2dsd"]
@@ -81,12 +82,13 @@ offset_bottom = 40.0
 [node name="Minimap" parent="UserInterface" unique_id=1606864362 instance=ExtResource("3_d2dsd")]
 layout_mode = 0
 
-[node name="DevTools" type="Control" parent="UserInterface" unique_id=1354770965 node_paths=PackedStringArray("player")]
+[node name="DevTools" type="Control" parent="UserInterface" unique_id=1354770965 node_paths=PackedStringArray("player", "destination_nodes")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("6_d2dsd")
 player = NodePath("../../Player")
+destination_nodes = NodePath("../../DestinationNodeManager")
 
 [node name="VelocityMonitor" type="Label" parent="UserInterface/DevTools" unique_id=353076138]
 layout_mode = 0
@@ -101,24 +103,41 @@ offset_right = 40.0
 offset_bottom = 54.0
 text = "state"
 
-[node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
+[node name="ActiveDestinationNodeMonitor" type="Label" parent="UserInterface/DevTools" unique_id=915154672]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 58.0
+offset_right = 96.0
+offset_bottom = 81.0
+text = "Active Node"
 
-[node name="DestinationNodeGoalStanfordSRI" parent="Platforms" unique_id=1496869575 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246]
+script = ExtResource("4_d2dsd")
 
-[node name="DestinationNodeGoalAmes" parent="Platforms" unique_id=147043145 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalStanfordSRI" parent="DestinationNodeManager" unique_id=1496869575 instance=ExtResource("11_d2dsd")]
+location_name = "SRI"
+
+[node name="DestinationNodeGoalAmes" parent="DestinationNodeManager" unique_id=147043145 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
+location_name = "Ames"
 
-[node name="DestinationNodeGoalUCSB" parent="Platforms" unique_id=1885163551 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1885163551 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
+location_name = "UCSB"
 
-[node name="DestinationNodeGoalStanford" parent="Platforms" unique_id=526711360 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalStanford" parent="DestinationNodeManager" unique_id=526711360 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)
+location_name = "Stanford"
 
-[node name="DestinationNodeGoalUCLA" parent="Platforms" unique_id=1103689807 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalUCLA" parent="DestinationNodeManager" unique_id=1103689807 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.112, 0, -83.429)
+location_name = "UCLA"
 
-[node name="DestinationNodeGoalRAND" parent="Platforms" unique_id=1275991093 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalRAND" parent="DestinationNodeManager" unique_id=1275991093 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.15, 0, 733.988)
+location_name = "RAND"
+
+[node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
 
 [node name="AmesToSRI" parent="Platforms" unique_id=373181269 instance=ExtResource("10_4b8io")]
 transform = Transform3D(0.5572328, 0, 0.83035624, 0, 1, 0, -0.83035624, 0, 0.5572328, 665.5709, 0, -1294.2441)
