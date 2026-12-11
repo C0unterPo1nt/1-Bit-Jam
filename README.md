@@ -1,6 +1,6 @@
 # 1-bit GameJam
 
-BOGOS BINTED
+Press F8 to close the play-in-editor preview
 
 ### Setting up GDScript-Formatter
 

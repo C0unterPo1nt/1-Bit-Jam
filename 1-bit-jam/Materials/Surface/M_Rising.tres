@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cva8bk0umfpn"]
+
+[ext_resource type="Shader" uid="uid://b1cprh4xsynb1" path="res://Materials/Surface/Sh_Rising.gdshader" id="1_c2w74"]
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="2_bwwqp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c2w74")
+shader_parameter/noise_texture = ExtResource("2_bwwqp")
+shader_parameter/scale = 5.0
+shader_parameter/rate = 1.0
