@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dyvqjrn8m67rp"]
+
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="1_vcdjb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wq7lk"]
+size = Vector3(30, 2, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlon2"]
+albedo_texture = ExtResource("1_vcdjb")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtrhv"]
+material = SubResource("StandardMaterial3D_vlon2")
+size = Vector3(30, 2, 100)
+
+[node name="Obstacle" type="StaticBody3D" unique_id=1305705550]
+physics_material_override = SubResource("PhysicsMaterial_wq7lk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2099515064]
+shape = SubResource("BoxShape3D_wq7lk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1628267678]
+mesh = SubResource("BoxMesh_vtrhv")

@@ -5,7 +5,7 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wq7lk"]
-size = Vector3(60, 2, 500)
+size = Vector3(30, 2, 500)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlon2"]
 albedo_texture = ExtResource("1_2b3wn")
@@ -13,7 +13,7 @@ texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_vtrhv"]
 material = SubResource("StandardMaterial3D_vlon2")
-size = Vector3(60, 2, 500)
+size = Vector3(30, 2, 500)
 
 [node name="Obstacle" type="StaticBody3D" unique_id=1305705550]
 physics_material_override = SubResource("PhysicsMaterial_wq7lk")

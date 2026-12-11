@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cuog366icgjdv"]
+
+[ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="1_pe73h"]
+[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="2_si807"]
+
+[node name="SRIToUSCB" type="Node3D" unique_id=909972910]
+
+[node name="Platform11" parent="." unique_id=1305705550 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -434.55566)
+
+[node name="Platform3" parent="." unique_id=141124746 instance=ExtResource("2_si807")]
+transform = Transform3D(-4.3711385e-08, -0.9999999, 0, 0.9999999, -4.3711385e-08, 0, 0, 0, 0.99999976, -17.482788, 18.391449, -792.179)
+
+[node name="Platform10" parent="." unique_id=1382598751 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, -1.3393996e-11, -270.5642)
+
+[node name="Platform9" parent="." unique_id=1734753298 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, -6.2109306e-12, -98.128)
+
+[node name="Platform2" parent="." unique_id=1894363454 instance=ExtResource("2_si807")]
+transform = Transform3D(-4.371139e-08, 0.99999994, 0, -0.99999994, -4.371138e-08, 0, 0, 0, 0.9999999, -17.482788, 18.391449, -291.774)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=939137769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1533)
+visible = false
+gizmo_extents = 93.75
+
+[node name="Platform4" parent="." unique_id=661365748 instance=ExtResource("2_si807")]
+transform = Transform3D(-4.3711385e-08, -0.9999999, 0, 0.9999999, -4.3711385e-08, 0, 0, 0, 0.99999976, -17.482788, 18.391449, -1234.5709)
+
+[node name="Platform12" parent="." unique_id=761268586 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -601.6986)
+
+[node name="Platform13" parent="." unique_id=25777151 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -755.8074)
+
+[node name="Platform14" parent="." unique_id=2021465628 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -905.31604)
+
+[node name="Platform15" parent="." unique_id=499795287 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -1039.49)
+
+[node name="Platform16" parent="." unique_id=910596996 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -1171.3644)
+
+[node name="Platform17" parent="." unique_id=1416566479 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -1306.3054)
+
+[node name="Platform18" parent="." unique_id=1319686060 instance=ExtResource("1_pe73h")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, -2.6787992e-11, -1418.2452)

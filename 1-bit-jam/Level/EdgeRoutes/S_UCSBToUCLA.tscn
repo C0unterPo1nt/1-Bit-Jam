@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b6sf0j464ci0t"]
+
+[ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="1_tm582"]
+
+[node name="UCSBToUCLA" type="Node3D" unique_id=1074993652]
+
+[node name="Obstacle" parent="." unique_id=1305705550 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -194.76556)
+
+[node name="Obstacle2" parent="." unique_id=301985288 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, -49.85324)
+
+[node name="Obstacle3" parent="." unique_id=1800432386 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -330.80576)
