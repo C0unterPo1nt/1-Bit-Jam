@@ -5,12 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://cuog366icgjdv" path="res://Level/EdgeRoutes/S_SRIToUSCB.tscn" id="1_alyy1"]
 [ext_resource type="PackedScene" uid="uid://bd3tprgpq3x8b" path="res://Level/EdgeRoutes/S_StanfordToUCLA.tscn" id="1_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://cey1y7um3tb51" path="res://Level/EdgeRoutes/S_StanfordToAmes.tscn" id="2_4b8io"]
+[ext_resource type="PackedScene" uid="uid://dxqhsdo2orqwx" path="res://S_Minimap.tscn" id="3_d2dsd"]
+[ext_resource type="PackedScene" uid="uid://mbdkemaeeljh" path="res://S_PostProcessingNode.tscn" id="4_vlon2"]
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="5_how7q"]
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_DevTools.gd" id="6_d2dsd"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
 [ext_resource type="PackedScene" uid="uid://d34gkuwebohfc" path="res://Level/Platforms/S_DestinationPlatform.tscn" id="8_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
-[ext_resource type="PackedScene" uid="uid://mbdkemaeeljh" path="res://S_PostProcessingNode.tscn" id="4_vlon2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywwyq"]
 albedo_texture = ExtResource("7_alyy1")
@@ -66,8 +67,10 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Minimap" parent="UserInterface" unique_id=1606864362 instance=ExtResource("3_d2dsd")]
+layout_mode = 0
+
 [node name="DevTools" type="Control" parent="UserInterface" unique_id=1354770965 node_paths=PackedStringArray("player")]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
