@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://chqkbdd3qb60g"]
 
+[ext_resource type="Script" uid="uid://c6md1c228tqv2" path="res://Sc_DestinationNodeGoal.gd" id="1_5lluu"]
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_pjihq"]
 height = 6.0
 radius = 3.0
@@ -9,14 +11,22 @@ top_radius = 3.0
 bottom_radius = 3.0
 height = 6.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yy2ot"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.24705882)
+
 [node name="Destination_Node_Goal" type="Node3D" unique_id=1496869575]
+script = ExtResource("1_5lluu")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=520776202]
+[node name="GoalTrigger" type="Area3D" parent="." unique_id=520776202]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1576529564]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalTrigger" unique_id=1576529564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.920166, 0)
 shape = SubResource("CylinderShape3D_pjihq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2098048262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 mesh = SubResource("CylinderMesh_pjihq")
+surface_material_override/0 = SubResource("StandardMaterial3D_yy2ot")
+
+[connection signal="body_entered" from="GoalTrigger" to="." method="_on_goal_trigger_body_entered"]
