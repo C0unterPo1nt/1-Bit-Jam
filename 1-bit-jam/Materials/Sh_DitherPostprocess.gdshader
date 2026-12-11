@@ -1,8 +1,6 @@
 shader_type canvas_item;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 
-
-
 uniform sampler2D bayer_matrix : source_color, filter_nearest, repeat_enable;
 uniform sampler2D noise_texture : source_color, filter_nearest, repeat_enable;
 // https://github.com/Madalaski/ObraDinnTutorial
@@ -34,25 +32,25 @@ vec2 uvSphereProject(vec3 d) {
 // convert a view direction to a world cube UV
 // stolen from https://github.com/Madalaski/ObraDinnTutorial/blob/main/Assets/ObraDinn/Dither.shader#L80
 vec2 cubeProject(vec3 dir) {
-    mat3 rotDirMatrix = mat3(vec3(0.9473740, -0.1985178,  0.2511438),
+    mat3 rot_dir_matrix = mat3(vec3(0.9473740, -0.1985178,  0.2511438),
                             vec3(0.2511438,  0.9473740, -0.1985178),
                             vec3(-0.1985178,  0.2511438,  0.9473740));
     
-    vec3 new_dir = rotDirMatrix * dir;
-    vec2 uvCoords;
+    vec3 new_dir = rot_dir_matrix * dir;
+    vec2 uv_coords;
     if ((abs(dir.x) > abs(dir.y)) && (abs(dir.x) > abs(dir.z))) 
     {
-        uvCoords = dir.yz; // X axis
+        uv_coords = dir.yz; // X axis
     }
     else if ((abs(dir.z) > abs(dir.x)) && (abs(dir.z) > abs(dir.y))) 
     {
-        uvCoords = dir.xy; // Z axis
+        uv_coords = dir.xy; // Z axis
     }
     else 
     {
-        uvCoords = dir.xz; // Y axis
+        uv_coords = dir.xz; // Y axis
     }
-    return uvCoords;
+    return uv_coords;
 }
 
 void vertex() {
