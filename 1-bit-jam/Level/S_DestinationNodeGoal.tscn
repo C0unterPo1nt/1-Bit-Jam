@@ -17,7 +17,7 @@ height = 50.0
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.24705882)
 
-[node name="Destination_Node_Goal" type="Node3D" unique_id=1496869575]
+[node name="DestinationNodeGoal" type="Node3D" unique_id=1496869575]
 script = ExtResource("1_5lluu")
 
 [node name="GoalTrigger" type="Area3D" parent="." unique_id=520776202]

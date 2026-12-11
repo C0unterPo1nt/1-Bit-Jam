@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="5_how7q"]
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_DevTools.gd" id="6_d2dsd"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
-[ext_resource type="PackedScene" uid="uid://d34gkuwebohfc" path="res://Level/Platforms/S_DestinationPlatform.tscn" id="8_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
+[ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -103,22 +103,22 @@ text = "state"
 
 [node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
 
-[node name="DestinationPlatformSRI" parent="Platforms" unique_id=1073258566 instance=ExtResource("8_mvfcf")]
+[node name="DestinationNodeGoalStanfordSRI" parent="Platforms" unique_id=1496869575 instance=ExtResource("11_d2dsd")]
 
-[node name="DestinationPlatformUCSB" parent="Platforms" unique_id=507947975 instance=ExtResource("8_mvfcf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.36148, 0, -1482.1171)
+[node name="DestinationNodeGoalAmes" parent="Platforms" unique_id=147043145 instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
 
-[node name="DestinationPlatformAMES" parent="Platforms" unique_id=1084083223 instance=ExtResource("8_mvfcf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.9724, 0, -1276.9454)
+[node name="DestinationNodeGoalUCSB" parent="Platforms" unique_id=1885163551 instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
 
-[node name="DestinationPlatformStanford" parent="Platforms" unique_id=2098127786 instance=ExtResource("8_mvfcf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.06964, 0, -689.39636)
+[node name="DestinationNodeGoalStanford" parent="Platforms" unique_id=526711360 instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)
 
-[node name="DestinationPlatformUCLA" parent="Platforms" unique_id=1311003113 instance=ExtResource("8_mvfcf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.11206, 0, -83.428986)
+[node name="DestinationNodeGoalUCLA" parent="Platforms" unique_id=1103689807 instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.112, 0, -83.429)
 
-[node name="DestinationPlatformRAND" parent="Platforms" unique_id=423997117 instance=ExtResource("8_mvfcf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.1499, 0, 733.9884)
+[node name="DestinationNodeGoalRAND" parent="Platforms" unique_id=1275991093 instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.15, 0, 733.988)
 
 [node name="AmesToSRI" parent="Platforms" unique_id=373181269 instance=ExtResource("10_4b8io")]
 transform = Transform3D(0.5572328, 0, 0.83035624, 0, 1, 0, -0.83035624, 0, 0.5572328, 665.5709, 0, -1294.2441)
