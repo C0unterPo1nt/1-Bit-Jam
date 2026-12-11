@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://jmx4hcsnjn3o"]
+
+[ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="1_fd0to"]
+
+[node name="AmesToSRI" type="Node3D" unique_id=373181269]
+
+[node name="Obstacle2" parent="." unique_id=1305705550 instance=ExtResource("1_fd0to")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -61.022583)
+
+[node name="Obstacle" parent="." unique_id=1196521236 instance=ExtResource("1_fd0to")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -231.31787)
+
+[node name="Obstacle3" parent="." unique_id=795979114 instance=ExtResource("1_fd0to")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -16.548645, 18.46068, -148.85484)
