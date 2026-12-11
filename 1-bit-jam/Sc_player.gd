@@ -14,6 +14,8 @@ var input_direction := Vector3.ZERO
 var state := GROUNDED:
 	set(new_state):
 		match new_state:
+			IN_AIR:
+				remaining_air_jumps = 1
 			WALL_RUN:
 				wall_normal = get_wall_normal()
 				var wall_plane = Plane(wall_normal)
@@ -24,6 +26,7 @@ var state := GROUNDED:
 var input_accel := 80.0
 var speed_limit := 60.0
 var jump_velocity := Vector3.UP * 10.0
+var remaining_air_jumps := 0
 var wall_kick_velocity := 10.0
 var drag_coefficient := 20.0
 var wall_run_trajectory: Vector3
@@ -78,6 +81,13 @@ func _input(event: InputEvent) -> void:
 		GROUNDED:
 			if event.is_action_pressed("jump"):
 				velocity += jump_velocity
+		IN_AIR:
+			if event.is_action_pressed("jump") and remaining_air_jumps > 0:
+				remaining_air_jumps -= 1
+				velocity += jump_velocity.rotated(
+					$Camera3D.basis * Vector3.FORWARD,
+					($Camera3D.basis * input_direction).x * PI / 4,
+				)
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
@@ -104,7 +114,6 @@ func gravity(delta: float):
 
 
 func drag(delta: float):
-	#if input_direction.length_squared() == 0:
 	velocity = velocity.move_toward(
 		Vector3.ZERO,
 		drag_coefficient * drag_curve.sample_baked(progress_to_speed_limit()) * delta,
