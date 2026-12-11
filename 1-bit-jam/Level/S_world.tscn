@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
 [ext_resource type="PackedScene" uid="uid://d34gkuwebohfc" path="res://Level/Platforms/S_DestinationPlatform.tscn" id="8_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
+[ext_resource type="PackedScene" uid="uid://mbdkemaeeljh" path="res://S_PostProcessingNode.tscn" id="4_vlon2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywwyq"]
 albedo_texture = ExtResource("7_alyy1")
@@ -122,3 +123,6 @@ transform = Transform3D(0.8808558, 2.771988e-15, -0.47338498, -3.5527137e-15, 1,
 
 [node name="SRIToUSCB" parent="Platforms" unique_id=909972910 instance=ExtResource("1_alyy1")]
 transform = Transform3D(0.9682728, 0, -0.24989536, 0, 1, 0, 0.24989536, 0, 0.9682728, 0, 0, 0)
+
+[node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
+player_ref = NodePath("../Player")

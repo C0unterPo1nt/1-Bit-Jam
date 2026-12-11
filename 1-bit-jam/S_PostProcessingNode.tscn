@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://mbdkemaeeljh"]
+
+[ext_resource type="Script" uid="uid://baneoeewhob7f" path="res://Materials/Postprocessing/Sc_DitherHelper.gd" id="1_ir8au"]
+[ext_resource type="Shader" uid="uid://bnvrccw6w2it2" path="res://Materials/Postprocessing/Sh_DitherQuad.gdshader" id="2_1dnaj"]
+[ext_resource type="Texture2D" uid="uid://cw10yjcqyg1cm" path="res://Textures/BayerMatrix.png" id="3_c8pv8"]
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="4_i6mb3"]
+[ext_resource type="Material" uid="uid://iu4i0t5g707e" path="res://Materials/Postprocessing/M_DitherPostprocess.tres" id="5_cbbl0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgcy2"]
+render_priority = 0
+shader = ExtResource("2_1dnaj")
+shader_parameter/bayer_matrix = ExtResource("3_c8pv8")
+shader_parameter/noise_texture = ExtResource("4_i6mb3")
+shader_parameter/bayer_or_blue = true
+shader_parameter/cylinder_or_cube = true
+shader_parameter/dither_int = 61.015
+shader_parameter/noise_scale = 14.905
+shader_parameter/cam_basis = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/cam_fov = 0.0
+shader_parameter/cam_aspect_ratio = 1.777
+shader_parameter/cam_half_angle = 0.75
+
+[sub_resource type="QuadMesh" id="QuadMesh_7ya0v"]
+material = SubResource("ShaderMaterial_xgcy2")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="PostProcessingNode" type="Node3D" unique_id=1425048136]
+script = ExtResource("1_ir8au")
+
+[node name="EditorPostProcessingPreview" type="MeshInstance3D" parent="." unique_id=960003153]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_7ya0v")
+
+[node name="PostProcessCanvas" type="CanvasLayer" parent="." unique_id=2083870355]
+
+[node name="PostProcessLayer" type="ColorRect" parent="PostProcessCanvas" unique_id=444008431]
+material = ExtResource("5_cbbl0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

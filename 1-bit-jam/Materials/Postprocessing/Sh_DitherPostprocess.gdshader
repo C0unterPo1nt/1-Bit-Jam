@@ -95,7 +95,14 @@ void fragment() {
     vec3 world_dir = normalize(cam_basis * pixel_offset_dir);
     
     // get the UV on the sphere for the current screen pixel
-    vec2 sphere_uv = cylinder_or_cube ? uvSphereProject(world_dir) : cubeProject(world_dir) / vec2(4.0,2.0);
+	vec2 sphere_uv;
+	if (cylinder_or_cube) {
+		sphere_uv = uvSphereProject(world_dir);
+	}
+    else {
+		// have to scale the cube differently than the sphere
+		sphere_uv = cubeProject(world_dir) / vec2(4.0,2.0);
+	}
     
     // now that we have the 0-1 UVs around the sphere
     // lets mod them to get repeating bayer texture
@@ -108,15 +115,17 @@ void fragment() {
     vec2 sphere_new_uv_scaled = vec2(ivec2(new_sphere_uv)) / vec2(sphere_size_sub);
     
     // test to make sure sphere UV is ok
-    COLOR.r = mod_sphere_uv.x;
-    COLOR.g = mod_sphere_uv.y;
-    COLOR.b = 0.0;
+    //COLOR.r = mod_sphere_uv.x;
+    //COLOR.g = mod_sphere_uv.y;
+    //COLOR.b = 0.0;
     
     // samplke bayer matrix
     // sample noise matrix
     float threshold = bayer_or_blue ? texture(bayer_matrix, mod_sphere_uv).r : texture(noise_texture, mod_sphere_uv / noise_scale ).r;
-    vec3 col = texture(screen_texture, SCREEN_UV).rgb;
-    
+    //COLOR.r = threshold;
+	
+	vec3 col = texture(screen_texture, SCREEN_UV).rgb;
+    //COLOR.rgb = col;
     
     // 1-bit dither by how bright each pixel is
     // https://stackoverflow.com/questions/596216/formula-to-determine-perceived-brightness-of-rgb-color

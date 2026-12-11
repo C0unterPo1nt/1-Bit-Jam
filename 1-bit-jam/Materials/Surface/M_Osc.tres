@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dh0khucnyg0h"]
+
+[ext_resource type="Shader" uid="uid://cmjqd26a50m2m" path="res://Materials/Surface/Sh_Osc.gdshader" id="1_aqc2g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_aqc2g")
+shader_parameter/scale = 100.0
+shader_parameter/rate = 5.0
+shader_parameter/intensity = 0.32
