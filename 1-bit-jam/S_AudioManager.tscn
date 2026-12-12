@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dxgmqonbenska"]
+
+[ext_resource type="Script" uid="uid://bb12ayppmij4f" path="res://Sc_AudioManager.gd" id="1_cfypu"]
+[ext_resource type="AudioStream" uid="uid://cah71vvsgcbnw" path="res://Sounds/Music/JungleJam3.mp3" id="2_ju86n"]
+
+[node name="AudioManager" type="Node" unique_id=443321011]
+script = ExtResource("1_cfypu")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2036779513]
+stream = ExtResource("2_ju86n")
+bus = &"Music"
+parameters/looping = true
+
+[node name="RunPlayer" type="AudioStreamPlayer" parent="." unique_id=1483182670]
+
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1898935241]
+bus = &"SFX"
+
+[node name="BoostPlayer" type="AudioStreamPlayer" parent="." unique_id=1933161917]
+bus = &"SFX"
+
+[node name="DiePlayer" type="AudioStreamPlayer" parent="." unique_id=1538112388]
+bus = &"SFX"
