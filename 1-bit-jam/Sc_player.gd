@@ -32,7 +32,8 @@ var state := GROUNDED:
 		state = new_state
 var input_accel := 80.0
 var speed_limit := 60.0
-var jump_velocity := Vector3.UP * 10.0
+var jump_velocity := 10.0
+var jump_strafe := 10.0
 var remaining_air_jumps := 0
 var wall_kick_velocity := 10.0
 var drag_coefficient := 20.0
@@ -102,15 +103,16 @@ func _input(event: InputEvent) -> void:
 	match state:
 		GROUNDED:
 			if event.is_action_pressed("jump"):
-				velocity += jump_velocity
+				velocity.y = jump_velocity
 			if event.is_action_released("brake"):
 				brake_boost(project_to_floor(forward_vector()))
 		IN_AIR:
 			if event.is_action_pressed("jump") and remaining_air_jumps > 0:
 				remaining_air_jumps -= 1
-				velocity += jump_velocity.rotated(
-					forward_vector(),
-					($Camera3D.basis * input_direction).x * PI / 4,
+				velocity.y = jump_velocity
+				velocity = velocity.rotated(
+					Vector3.UP,
+					(PI / 8) * -Input.get_axis("move_left", "move_right"),
 				)
 			if event.is_action_released("brake"):
 				brake_boost(forward_vector())
