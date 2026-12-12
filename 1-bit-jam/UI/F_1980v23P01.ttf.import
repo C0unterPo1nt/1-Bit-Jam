@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bw752h2rnuidl"
-path="res://.godot/imported/F_1980v23P01.ttf-783b953fed39b21e8233d420f1b3c910.fontdata"
+path="res://.godot/imported/F_1980v23P01.ttf-feaa11932838b02ca206aba3f73030bc.fontdata"
 
 [deps]
 
-source_file="res://F_1980v23P01.ttf"
-dest_files=["res://.godot/imported/F_1980v23P01.ttf-783b953fed39b21e8233d420f1b3c910.fontdata"]
+source_file="res://UI/F_1980v23P01.ttf"
+dest_files=["res://.godot/imported/F_1980v23P01.ttf-feaa11932838b02ca206aba3f73030bc.fontdata"]
 
 [params]
 

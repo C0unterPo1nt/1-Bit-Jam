@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dxqhsdo2orqwx"]
 
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="1_mneww"]
-[ext_resource type="Script" uid="uid://bmjny6pxy5dk5" path="res://Sc_Minimap.gd" id="1_wyywg"]
-[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://T_MenuTheme.tres" id="2_caevy"]
+[ext_resource type="Script" uid="uid://bmjny6pxy5dk5" path="res://UI/Sc_Minimap.gd" id="1_wyywg"]
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="2_caevy"]
 [ext_resource type="Texture2D" uid="uid://s7bfytkmukgd" path="res://Textures/pixel art circle.png" id="2_wyywg"]
 [ext_resource type="Texture2D" uid="uid://luvmqnwreq4p" path="res://Textures/pixel art line.png" id="3_iesdn"]
-[ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://F_1980v23P01.ttf" id="5_iesdn"]
+[ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://UI/F_1980v23P01.ttf" id="5_iesdn"]
 
 [node name="Minimap" type="Control" unique_id=1606864362]
 layout_mode = 3

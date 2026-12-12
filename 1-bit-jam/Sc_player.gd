@@ -8,6 +8,9 @@ enum {
 	GOD_MODE,
 }
 
+signal location_changed(location)
+signal location_left()
+
 @export var accel_curve: Curve
 @export var drag_curve: Curve
 @export var respawn_height = -10
@@ -51,6 +54,10 @@ var wall_run_gravity := .55
 var arial_gravity := 1.0
 var gravity_scale := 1.0
 var respawn_location: Vector3
+var current_location: DestinationNodeGoal:
+	set(location):
+		location_changed.emit(location)
+		current_location = location
 
 
 func _ready() -> void:
@@ -97,7 +104,7 @@ func _physics_process(delta: float) -> void:
 			velocity = input_direction * god_speed
 
 	move_and_slide()
-	
+
 	if (global_position.y < respawn_height):
 		respawn()
 
@@ -139,6 +146,15 @@ func toggle_god_mode():
 		state = IN_AIR
 	else:
 		state = GOD_MODE
+
+
+func enter_location(location: DestinationNodeGoal):
+	respawn_location = location.global_position + Vector3(0, 4, 0)
+	current_location = location
+
+
+func leave_location():
+	location_left.emit()
 
 
 func brake(delta: float):
@@ -211,8 +227,6 @@ func handle_move_input():
 	direction_vector.x = Input.get_axis("move_left", "move_right")
 	input_direction = $Camera3D.basis * direction_vector.normalized()
 
-func set_spawn(new_location: Vector3):
-	respawn_location = new_location
 
 func respawn():
 	global_position = respawn_location

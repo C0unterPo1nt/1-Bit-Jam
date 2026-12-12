@@ -44,10 +44,9 @@ surface_material_override/0 = ExtResource("4_6ijdx")
 
 [node name="PacketMesh" type="MeshInstance3D" parent="." unique_id=516026912]
 transform = Transform3D(6.84, 0, 0, 0, 6.84, 0, 0, 0, 6.84, 0, 26.554924, 0)
+visible = false
 mesh = ExtResource("5_6ijdx")
 surface_material_override/0 = ExtResource("6_gcjm0")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1167271312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5634995, 16.50444, 70.77576)
-
 [connection signal="body_entered" from="GoalTrigger" to="." method="_on_goal_trigger_body_entered"]
+[connection signal="body_exited" from="GoalTrigger" to="." method="_on_goal_trigger_body_exited"]
