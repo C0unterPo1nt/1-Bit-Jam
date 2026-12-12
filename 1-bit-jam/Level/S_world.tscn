@@ -82,6 +82,11 @@ offset_bottom = 40.0
 
 [node name="Minimap" parent="UserInterface" unique_id=1606864362 instance=ExtResource("3_d2dsd")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="DevTools" type="Control" parent="UserInterface" unique_id=1354770965 node_paths=PackedStringArray("player", "destination_nodes")]
 anchors_preset = 0
@@ -162,5 +167,4 @@ transform = Transform3D(0.9130722, 2.9359663e-15, -0.40779823, -3.5527137e-15, 1
 transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
 
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
-visible = false
 player_ref = NodePath("../Player")
