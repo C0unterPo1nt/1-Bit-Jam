@@ -82,11 +82,11 @@ texture = ExtResource("2_wyywg")
 
 [node name="Path1" type="NinePatchRect" parent="." unique_id=1464622062]
 layout_mode = 0
-offset_left = 79.5
-offset_top = 36.25
-offset_right = 146.5
-offset_bottom = 49.25
-rotation = 1.9688929
+offset_left = 75.0
+offset_top = 34.0
+offset_right = 142.0
+offset_bottom = 47.0
+rotation = 1.9274338
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
 patch_margin_left = 4
@@ -96,10 +96,10 @@ patch_margin_bottom = 4
 
 [node name="Path2" type="NinePatchRect" parent="." unique_id=1704265433]
 layout_mode = 0
-offset_left = 86.5
-offset_top = 22.25
-offset_right = 98.5
-offset_bottom = 35.25
+offset_left = 88.00001
+offset_top = 21.0
+offset_right = 100.00001
+offset_bottom = 34.0
 rotation = 0.40815994
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
@@ -110,10 +110,10 @@ patch_margin_bottom = 4
 
 [node name="Path3" type="NinePatchRect" parent="." unique_id=1145318155]
 layout_mode = 0
-offset_left = 109.5
-offset_top = 45.25
-offset_right = 121.5
-offset_bottom = 58.25
+offset_left = 111.00001
+offset_top = 45.000004
+offset_right = 123.00001
+offset_bottom = 58.000004
 rotation = 1.5008043
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
@@ -124,11 +124,11 @@ patch_margin_bottom = 4
 
 [node name="Path4" type="NinePatchRect" parent="." unique_id=1516991289]
 layout_mode = 0
-offset_left = 106.499985
-offset_top = 78.25
-offset_right = 127.499985
-offset_bottom = 91.25
-rotation = 2.20046
+offset_left = 107.0
+offset_top = 78.0
+offset_right = 128.0
+offset_bottom = 91.0
+rotation = 2.1355705
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
 patch_margin_left = 4
@@ -138,11 +138,11 @@ patch_margin_bottom = 4
 
 [node name="Path5" type="NinePatchRect" parent="." unique_id=1629234800]
 layout_mode = 0
-offset_left = 75.5
-offset_top = 108.25
-offset_right = 97.5
-offset_bottom = 121.25
-rotation = 2.9897673
+offset_left = 76.0
+offset_top = 107.00001
+offset_right = 98.0
+offset_bottom = 120.00001
+rotation = 3.0555654
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
 patch_margin_left = 4
@@ -157,6 +157,20 @@ offset_top = 105.24997
 offset_right = 118.499985
 offset_bottom = 118.24997
 rotation = 1.275093
+texture = ExtResource("3_iesdn")
+region_rect = Rect2(0, 0, 15, 15)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Path7" type="NinePatchRect" parent="." unique_id=1679283843]
+layout_mode = 0
+offset_left = 85.00001
+offset_top = 33.0
+offset_right = 141.43695
+offset_bottom = 46.0
+rotation = 1.5097681
 texture = ExtResource("3_iesdn")
 region_rect = Rect2(0, 0, 15, 15)
 patch_margin_left = 4
