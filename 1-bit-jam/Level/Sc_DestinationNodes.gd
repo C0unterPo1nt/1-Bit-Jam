@@ -8,10 +8,9 @@ func _ready() -> void:
 
 
 func pick_new():
-	if active_node:
-		active_node.disconnect("player_reached_goal", _on_active_node_player_reached_goal)
 	var nodes = get_children()
 	if active_node:
+		active_node.disconnect("player_reached_goal", _on_active_node_player_reached_goal)
 		var idx = nodes.find(active_node)
 		if idx >= 0:
 			nodes.remove_at(idx)

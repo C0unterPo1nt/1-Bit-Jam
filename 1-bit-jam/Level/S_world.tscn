@@ -70,7 +70,6 @@ gizmo_extents = 100.0
 
 [node name="ARPANETMap" type="MeshInstance3D" parent="DestinationMarkers" unique_id=1780131888]
 transform = Transform3D(6000, 0, 0, 0, 1, 0, 0, 0, 6000, 580.42285, 0, -340.59045)
-visible = false
 mesh = SubResource("PlaneMesh_wq7lk")
 
 [node name="UserInterface" type="Control" parent="." unique_id=251719283]
@@ -114,16 +113,16 @@ text = "Active Node"
 [node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246]
 script = ExtResource("4_d2dsd")
 
-[node name="DestinationNodeGoalStanfordSRI" parent="DestinationNodeManager" unique_id=1496869575 instance=ExtResource("11_d2dsd")]
-location_name = "SRI"
+[node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1496869575 instance=ExtResource("11_d2dsd")]
+location_name = "UCSB"
 
 [node name="DestinationNodeGoalAmes" parent="DestinationNodeManager" unique_id=147043145 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
 location_name = "Ames"
 
-[node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1885163551 instance=ExtResource("11_d2dsd")]
+[node name="DestinationNodeGoalSRI" parent="DestinationNodeManager" unique_id=1885163551 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
-location_name = "UCSB"
+location_name = "SRI"
 
 [node name="DestinationNodeGoalStanford" parent="DestinationNodeManager" unique_id=526711360 instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)

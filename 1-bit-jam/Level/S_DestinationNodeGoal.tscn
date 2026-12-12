@@ -41,6 +41,7 @@ mesh = ExtResource("2_27da0")
 
 [node name="PacketMesh" type="MeshInstance3D" parent="." unique_id=516026912]
 transform = Transform3D(2.64, 0, 0, 0, 2.64, 0, 0, 0, 2.64, 0, 15.602104, 0)
+visible = false
 mesh = ExtResource("4_33ssk")
 
 [connection signal="body_entered" from="GoalTrigger" to="." method="_on_goal_trigger_body_entered"]

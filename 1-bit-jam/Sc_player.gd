@@ -1,10 +1,11 @@
-class_name Player 
+class_name Player
 extends CharacterBody3D
 
 enum {
 	GROUNDED,
 	IN_AIR,
 	WALL_RUN,
+	GOD_MODE,
 }
 
 @export var accel_curve: Curve
@@ -34,11 +35,20 @@ var wall_run_trajectory: Vector3
 var wall_normal: Vector3
 var min_wall_run_velocity := 1.0
 var wall_rejection_speed := 2.0
+var god_speed := 100.0
 
 
 func _ready() -> void:
 	Console.console_opened.connect(disable_process)
 	Console.console_closed.connect(enable_process)
+	Console.add_command("god_mode", toggle_god_mode)
+
+
+func toggle_god_mode():
+	if state == GOD_MODE:
+		state = IN_AIR
+	else:
+		state = GOD_MODE
 
 
 func _physics_process(delta: float) -> void:
@@ -73,6 +83,8 @@ func _physics_process(delta: float) -> void:
 			accelerate_wall(delta)
 			gravity(delta)
 			snap_to_wall()
+		GOD_MODE:
+			velocity = input_direction * god_speed
 
 	move_and_slide()
 
