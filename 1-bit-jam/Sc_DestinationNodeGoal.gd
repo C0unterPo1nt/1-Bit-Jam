@@ -35,6 +35,7 @@ func deactivate():
 
 func _on_goal_trigger_body_entered(body):
 	if body is Player:
+		body.set_spawn(global_position + Vector3(0,4,0))
 		deactivate()
 		player_reached_goal.emit()
 
