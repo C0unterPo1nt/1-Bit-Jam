@@ -10,6 +10,7 @@ enum {
 
 @export var accel_curve: Curve
 @export var drag_curve: Curve
+@export var respawn_height = -10
 
 var input_direction := Vector3.ZERO
 
@@ -49,6 +50,7 @@ var braking_threshold := 5.0
 var wall_run_gravity := .55
 var arial_gravity := 1.0
 var gravity_scale := 1.0
+var respawn_location: Vector3
 
 
 func _ready() -> void:
@@ -95,6 +97,9 @@ func _physics_process(delta: float) -> void:
 			velocity = input_direction * god_speed
 
 	move_and_slide()
+	
+	if (global_position.y < respawn_height):
+		respawn()
 
 
 func _input(event: InputEvent) -> void:
@@ -205,3 +210,10 @@ func handle_move_input():
 	direction_vector.z = Input.get_axis("move_forward", "move_backward")
 	direction_vector.x = Input.get_axis("move_left", "move_right")
 	input_direction = $Camera3D.basis * direction_vector.normalized()
+
+func set_spawn(new_location: Vector3):
+	respawn_location = new_location
+
+func respawn():
+	global_position = respawn_location
+	velocity = Vector3.ZERO
