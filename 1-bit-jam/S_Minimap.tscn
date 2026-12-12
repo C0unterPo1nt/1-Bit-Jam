@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="1_mneww"]
 [ext_resource type="Script" uid="uid://bmjny6pxy5dk5" path="res://Sc_Minimap.gd" id="1_wyywg"]
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://T_MenuTheme.tres" id="2_caevy"]
 [ext_resource type="Texture2D" uid="uid://s7bfytkmukgd" path="res://Textures/pixel art circle.png" id="2_wyywg"]
 [ext_resource type="Texture2D" uid="uid://luvmqnwreq4p" path="res://Textures/pixel art line.png" id="3_iesdn"]
+[ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://F_1980v23P01.ttf" id="5_iesdn"]
 
 [node name="Minimap" type="Control" unique_id=1606864362]
 layout_mode = 3
@@ -15,12 +17,13 @@ grow_vertical = 2
 script = ExtResource("1_wyywg")
 
 [node name="Minimap Background" type="Panel" parent="." unique_id=1627136722]
-modulate = Color(0.09411765, 0.078431375, 0.05490196, 0.90588236)
+modulate = Color(0, 0, 0, 0.9137255)
 layout_mode = 0
 offset_left = 16.5
 offset_top = 6.5
-offset_right = 136.5
+offset_right = 166.0
 offset_bottom = 156.5
+theme = ExtResource("2_caevy")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1093470685]
 visible = false
@@ -181,9 +184,76 @@ patch_margin_bottom = 4
 [node name="Hud Glyph" type="Label" parent="." unique_id=424249006]
 modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
 layout_mode = 0
-offset_left = 146.5
-offset_top = 4.0
-offset_right = 346.5
-offset_bottom = 204.0
-theme_override_font_sizes/font_size = 100
+offset_left = 175.0
+offset_top = -7.0
+offset_right = 375.0
+offset_bottom = 193.0
+theme_override_fonts/font = ExtResource("5_iesdn")
+theme_override_font_sizes/font_size = 200
 text = "M"
+
+[node name="Map Labels" type="Control" parent="." unique_id=2063578400]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UCSB Label" type="Label" parent="Map Labels" unique_id=888831135]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 33.0
+offset_top = 108.0
+offset_right = 64.0
+offset_bottom = 127.0
+theme = ExtResource("2_caevy")
+text = "UCSB"
+
+[node name="UCLA Label" type="Label" parent="Map Labels" unique_id=1679594999]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 92.0
+offset_top = 93.0
+offset_right = 123.0
+offset_bottom = 112.0
+theme = ExtResource("2_caevy")
+text = "UCLA"
+
+[node name="STANFORD Label" type="Label" parent="Map Labels" unique_id=1370422441]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 114.0
+offset_top = 60.0
+offset_right = 161.0
+offset_bottom = 79.0
+theme = ExtResource("2_caevy")
+text = "STANFORD"
+
+[node name="AMES Label" type="Label" parent="Map Labels" unique_id=2003856038]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 112.0
+offset_top = 27.0
+offset_right = 157.0
+offset_bottom = 46.0
+theme = ExtResource("2_caevy")
+text = "AMES"
+
+[node name="SRI Label" type="Label" parent="Map Labels" unique_id=1792393258]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 17.0
+offset_right = 99.0
+offset_bottom = 36.0
+theme = ExtResource("2_caevy")
+text = "SRI"
+
+[node name="RAND Label" type="Label" parent="Map Labels" unique_id=600849684]
+modulate = Color(0.8156863, 0.8156863, 0.8156863, 0.95686275)
+layout_mode = 0
+offset_left = 106.0
+offset_top = 134.0
+offset_right = 151.0
+offset_bottom = 153.0
+theme = ExtResource("2_caevy")
+text = "RAND"
