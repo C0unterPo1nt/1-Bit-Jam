@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://diyxkdb7vd6yg"]
+
+[ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://F_1980v23P01.ttf" id="1_flj3c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u74j5"]
+
+[resource]
+default_font = ExtResource("1_flj3c")
+Panel/styles/panel = SubResource("StyleBoxFlat_u74j5")

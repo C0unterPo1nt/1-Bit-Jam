@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://h478fsn68jvd"]
+
+[ext_resource type="Shader" uid="uid://derofygmki7ai" path="res://Materials/Surface/Sh_Cables.gdshader" id="1_vnn3g"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0pdt7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o8aow"]
+noise = SubResource("FastNoiseLite_0pdt7")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vnn3g")
+shader_parameter/noise = SubResource("NoiseTexture2D_o8aow")
+shader_parameter/rotate90 = false
+shader_parameter/scale = 358.52
+shader_parameter/intensity = 0.29
+shader_parameter/cutoff = 0.625
+shader_parameter/scale_2 = 10.0
+shader_parameter/zap_width = 0.055
+shader_parameter/zap_speed = 1.0
+shader_parameter/shift_intensity = 0.025
