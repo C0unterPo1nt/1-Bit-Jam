@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://03l8wkq4pr8w"]
 
 [ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="1_2b3wn"]
+[ext_resource type="Material" uid="uid://h478fsn68jvd" path="res://Materials/Surface/M_Cables.tres" id="1_p2e8h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
 
@@ -22,4 +23,5 @@ physics_material_override = SubResource("PhysicsMaterial_wq7lk")
 shape = SubResource("BoxShape3D_wq7lk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1628267678]
+material_override = ExtResource("1_p2e8h")
 mesh = SubResource("BoxMesh_vtrhv")
