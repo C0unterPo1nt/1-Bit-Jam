@@ -35,7 +35,7 @@ var speed_limit := 60.0
 var jump_velocity := 10.0
 var jump_strafe := 10.0
 var remaining_air_jumps := 0
-var wall_kick_velocity := 10.0
+var wall_kick_velocity := 12.0
 var drag_coefficient := 20.0
 var wall_run_trajectory: Vector3
 var wall_normal: Vector3
@@ -46,7 +46,7 @@ var is_braking := false
 var braking_potential := 0.0
 var braking_accel := 50.0
 var braking_threshold := 5.0
-var wall_run_gravity := .5
+var wall_run_gravity := .55
 var arial_gravity := 1.0
 var gravity_scale := 1.0
 
