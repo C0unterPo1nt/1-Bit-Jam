@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dyw1p4trt5ndl"]
 
+[ext_resource type="Script" uid="uid://c8e17ovrdrscm" path="res://Level/Sc_World.gd" id="1_3mb13"]
 [ext_resource type="PackedScene" uid="uid://b6sf0j464ci0t" path="res://Level/EdgeRoutes/S_UCSBToUCLA.tscn" id="1_4b8io"]
 [ext_resource type="PackedScene" uid="uid://cdemilg0y2f1y" path="res://Level/EdgeRoutes/S_RANDToUCLA.tscn" id="1_7jodt"]
 [ext_resource type="PackedScene" uid="uid://cuog366icgjdv" path="res://Level/EdgeRoutes/S_SRIToUSCB.tscn" id="1_alyy1"]
@@ -32,6 +33,7 @@ material = SubResource("StandardMaterial3D_ywwyq")
 center_offset = Vector3(0.5, 0, -0.1)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
+script = ExtResource("1_3mb13")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=77326464]
 environment = SubResource("Environment_wq7lk")
