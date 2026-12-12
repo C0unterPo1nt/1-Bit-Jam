@@ -9,6 +9,7 @@ void vertex() {
 }
 
 void fragment() {
+	SPECULAR = 0.0;
 	float color = (sin(UV.x * scale + TIME * rate) + intensity) / 2.0;
 	ALBEDO = vec3(color);
 	// Called for every pixel the material is visible on.

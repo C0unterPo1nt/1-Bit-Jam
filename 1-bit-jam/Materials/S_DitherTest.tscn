@@ -12,6 +12,7 @@
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="8_0pdt7"]
 [ext_resource type="Material" uid="uid://d01qpkoyi4cjt" path="res://Materials/Surface/M_Black.tres" id="9_m5wl8"]
 [ext_resource type="Material" uid="uid://dritb3o8t0lwr" path="res://Materials/Surface/M_EmissiveWhite.tres" id="10_8b6rt"]
+[ext_resource type="Material" uid="uid://h478fsn68jvd" path="res://Materials/Surface/M_Cables.tres" id="11_o8aow"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
 material = ExtResource("2_k6e17")
@@ -23,6 +24,9 @@ material = ExtResource("3_k6e17")
 material = ExtResource("4_4m7j6")
 
 [sub_resource type="SphereMesh" id="SphereMesh_7ya0v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xgcy2"]
+material = ExtResource("11_o8aow")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
 material = ExtResource("2_fwn08")
@@ -77,8 +81,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6541512, 0.06816208, -0.352
 material_override = ExtResource("10_8b6rt")
 mesh = SubResource("SphereMesh_7ya0v")
 
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Node3D" unique_id=2011732472]
+transform = Transform3D(0.5490588, 0.7904733, -0.35882235, 0.0259278, 0.98735285, 7.3855968, 0.019030256, -24.151905, 0.29018623, -8.175955, 2.0189962, 0)
+mesh = SubResource("BoxMesh_xgcy2")
+
 [node name="Floor" type="MeshInstance3D" parent="Node3D" unique_id=521668924]
-transform = Transform3D(5.745, 0, 0, 0, 5.745, 0, 0, 0, 5.745, 0, -0.9247205, -5.139393)
+transform = Transform3D(5.745, 0, 0, 0, 5.745, 0, 0, 0, 5.745, 0, -0.9247205, -2.7126787)
 mesh = SubResource("PlaneMesh_7ya0v")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1857133649]
@@ -89,5 +97,4 @@ light_energy = 3.059
 environment = SubResource("Environment_fwn08")
 
 [node name="PostProcessingNode" parent="." unique_id=759663399 node_paths=PackedStringArray("camera_ref") instance=ExtResource("6_642ic")]
-visible = false
 camera_ref = NodePath("../Camera3D")
