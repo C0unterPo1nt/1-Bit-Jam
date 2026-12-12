@@ -13,6 +13,14 @@
 [ext_resource type="PackedScene" uid="uid://d34gkuwebohfc" path="res://Level/Platforms/S_DestinationPlatform.tscn" id="8_mvfcf"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 
+[sub_resource type="Environment" id="Environment_wq7lk"]
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.0068718926, 0.008331003, 0.0109341405, 1)
+fog_density = 1.0
+fog_depth_begin = 100.0
+fog_depth_end = 300.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywwyq"]
 albedo_texture = ExtResource("7_alyy1")
 
@@ -21,6 +29,9 @@ material = SubResource("StandardMaterial3D_ywwyq")
 center_offset = Vector3(0.5, 0, -0.1)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=77326464]
+environment = SubResource("Environment_wq7lk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1446719422]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 623.239, 0)
