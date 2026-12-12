@@ -15,40 +15,46 @@ var input_direction := Vector3.ZERO
 
 var state := GROUNDED:
 	set(new_state):
+		if new_state == state:
+			return
+		match state:
+			GROUNDED:
+				is_braking = false
 		match new_state:
 			IN_AIR:
 				remaining_air_jumps = 1
+				gravity_scale = arial_gravity
 			WALL_RUN:
-				wall_normal = get_wall_normal()
-				var wall_plane = Plane(wall_normal)
-				wall_run_trajectory = wall_plane.project(velocity)
+				wall_run_trajectory = project_to_wall(velocity)
 				wall_run_trajectory.y = 0
 				wall_run_trajectory = wall_run_trajectory.normalized()
+				gravity_scale = wall_run_gravity
 		state = new_state
 var input_accel := 80.0
 var speed_limit := 60.0
-var jump_velocity := Vector3.UP * 10.0
+var jump_velocity := 10.0
+var jump_strafe := 10.0
 var remaining_air_jumps := 0
-var wall_kick_velocity := 10.0
+var wall_kick_velocity := 12.0
 var drag_coefficient := 20.0
 var wall_run_trajectory: Vector3
 var wall_normal: Vector3
 var min_wall_run_velocity := 1.0
 var wall_rejection_speed := 2.0
 var god_speed := 100.0
+var is_braking := false
+var braking_potential := 0.0
+var braking_accel := 50.0
+var braking_threshold := 5.0
+var wall_run_gravity := .55
+var arial_gravity := 1.0
+var gravity_scale := 1.0
 
 
 func _ready() -> void:
 	Console.console_opened.connect(disable_process)
 	Console.console_closed.connect(enable_process)
 	Console.add_command("god_mode", toggle_god_mode)
-
-
-func toggle_god_mode():
-	if state == GOD_MODE:
-		state = IN_AIR
-	else:
-		state = GOD_MODE
 
 
 func _physics_process(delta: float) -> void:
@@ -60,6 +66,7 @@ func _physics_process(delta: float) -> void:
 				return
 			drag(delta)
 			accelerate_grounded(delta)
+			brake(delta)
 		IN_AIR:
 			if is_on_floor():
 				state = GROUNDED
@@ -82,6 +89,7 @@ func _physics_process(delta: float) -> void:
 			drag(delta)
 			accelerate_wall(delta)
 			gravity(delta)
+			brake(delta)
 			snap_to_wall()
 		GOD_MODE:
 			velocity = input_direction * god_speed
@@ -90,20 +98,60 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("brake"):
+		is_braking = true
 	match state:
 		GROUNDED:
 			if event.is_action_pressed("jump"):
-				velocity += jump_velocity
+				velocity.y = jump_velocity
+			if event.is_action_released("brake"):
+				brake_boost(project_to_floor(forward_vector()))
 		IN_AIR:
 			if event.is_action_pressed("jump") and remaining_air_jumps > 0:
 				remaining_air_jumps -= 1
-				velocity += jump_velocity.rotated(
-					$Camera3D.basis * Vector3.FORWARD,
-					($Camera3D.basis * input_direction).x * PI / 4,
+				velocity.y = jump_velocity
+				velocity = velocity.rotated(
+					Vector3.UP,
+					(PI / 8) * -Input.get_axis("move_left", "move_right"),
 				)
+			if event.is_action_released("brake"):
+				brake_boost(forward_vector())
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
+			if event.is_action_released("brake"):
+				brake_boost(project_to_wall(forward_vector()))
+
+
+func project_to_wall(vector: Vector3):
+	wall_normal = get_wall_normal()
+	var wall_plane = Plane(wall_normal)
+	return wall_plane.project(vector)
+
+
+func toggle_god_mode():
+	if state == GOD_MODE:
+		state = IN_AIR
+	else:
+		state = GOD_MODE
+
+
+func brake(delta: float):
+	if is_braking:
+		var braking_ammount = braking_accel * delta
+		if velocity.length() > braking_threshold:
+			braking_potential += braking_ammount
+		velocity += braking_ammount * -velocity.normalized()
+
+
+func forward_vector():
+	return $Camera3D.basis * Vector3.FORWARD
+
+
+func brake_boost(direction: Vector3):
+	is_braking = false
+	velocity += direction * braking_potential
+	braking_potential = 0.0
 
 
 func disable_process():
@@ -123,7 +171,7 @@ func progress_to_speed_limit():
 
 
 func gravity(delta: float):
-	velocity += get_gravity() * delta
+	velocity += get_gravity() * delta * gravity_scale
 
 
 func drag(delta: float):
@@ -138,8 +186,12 @@ func accelerate_wall(delta: float):
 	accelerate(direction, delta)
 
 
+func project_to_floor(vector: Vector3):
+	return Plane(get_floor_normal()).project(vector)
+
+
 func accelerate_grounded(delta: float):
-	var direction = Plane(get_floor_normal()).project(input_direction).normalized()
+	var direction = project_to_floor(input_direction).normalized()
 	accelerate(direction, delta)
 
 
