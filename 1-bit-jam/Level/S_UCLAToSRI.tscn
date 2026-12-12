@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://s58rwrwfeeht"]
+
+[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="1_6xyqi"]
+[ext_resource type="PackedScene" uid="uid://dsy0h7qeonwku" path="res://Level/Platforms/S_PlatformMd.tscn" id="2_pg1e2"]
+
+[node name="UCLAToSRI" type="Node3D" unique_id=1415774020]
+
+[node name="Platform1" parent="." unique_id=1305705550 instance=ExtResource("1_6xyqi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -253.13184)
+
+[node name="Platform2" parent="." unique_id=365076818 instance=ExtResource("1_6xyqi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -744.53284)
+
+[node name="Obstacle" parent="." unique_id=1483558425 instance=ExtResource("2_pg1e2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1163.911)

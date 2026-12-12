@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://mbdkemaeeljh" path="res://S_PostProcessingNode.tscn" id="4_vlon2"]
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="5_how7q"]
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://Sc_DevTools.gd" id="6_d2dsd"]
+[ext_resource type="PackedScene" uid="uid://s58rwrwfeeht" path="res://Level/S_UCLAToSRI.tscn" id="6_i0jae"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
@@ -70,6 +71,7 @@ gizmo_extents = 100.0
 
 [node name="ARPANETMap" type="MeshInstance3D" parent="DestinationMarkers" unique_id=1780131888]
 transform = Transform3D(6000, 0, 0, 0, 1, 0, 0, 0, 6000, 580.42285, 0, -340.59045)
+visible = false
 mesh = SubResource("PlaneMesh_wq7lk")
 
 [node name="UserInterface" type="Control" parent="." unique_id=251719283]
@@ -138,6 +140,9 @@ location_name = "RAND"
 
 [node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
 
+[node name="UCLAToSRI" parent="Platforms" unique_id=1415774020 instance=ExtResource("6_i0jae")]
+transform = Transform3D(0.99898577, 0, 0.04502695, 0, 1, 0, -0.04502695, 0, 0.99898577, 451.6666, -0.00024414063, -133.73192)
+
 [node name="AmesToSRI" parent="Platforms" unique_id=373181269 instance=ExtResource("10_4b8io")]
 transform = Transform3D(0.5572328, 0, 0.83035624, 0, 1, 0, -0.83035624, 0, 0.5572328, 665.5709, 0, -1294.2441)
 
@@ -151,10 +156,11 @@ transform = Transform3D(-0.9832322, 0, -0.18235818, 0, 1, 0, 0.18235818, 0, -0.9
 transform = Transform3D(0.9998087, 0, 0.019564487, 0, 1, 0, -0.019564487, 0, 0.9998087, 717.0146, -1, -730.6752)
 
 [node name="StanfordToUCLA" parent="Platforms" unique_id=243961738 instance=ExtResource("1_mvfcf")]
-transform = Transform3D(0.8808558, 2.771988e-15, -0.47338498, -3.5527137e-15, 1, -7.5507206e-16, 0.47338498, 2.3469102e-15, 0.8808558, 620.7147, -1.8189894e-12, -454.2712)
+transform = Transform3D(0.9130722, 2.9359663e-15, -0.40779823, -3.5527137e-15, 1, -7.5507217e-16, 0.40779823, 2.138225e-15, 0.9130722, 634.9061, -1.8189894e-12, -445.75647)
 
 [node name="SRIToUSCB" parent="Platforms" unique_id=909972910 instance=ExtResource("1_alyy1")]
-transform = Transform3D(0.9682728, 0, -0.24989536, 0, 1, 0, 0.24989536, 0, 0.9682728, 0, 0, 0)
+transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
 
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
+visible = false
 player_ref = NodePath("../Player")
