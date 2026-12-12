@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="1-Bit Jam"
+config/name="Transmission Control"
 run/main_scene="uid://dyw1p4trt5ndl"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://dtaxnyulkvmyl"
 
 [autoload]
 
