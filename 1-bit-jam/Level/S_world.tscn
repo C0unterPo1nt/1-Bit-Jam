@@ -18,9 +18,11 @@
 [ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="8_fiv7i"]
 [ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
+[ext_resource type="Script" uid="uid://dqnkygfxlyb0x" path="res://UI/Sc_VolumeControls.gd" id="10_qnd0o"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
+[ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -52,6 +54,16 @@ font_size = 74
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
 font_size = 76
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ya0v"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_xgcy2"]
+font_size = 40
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
+material = ExtResource("22_ipkax")
+size = Vector2(1000, 2500)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 process_mode = 1
@@ -307,6 +319,43 @@ Space near wall: Wall Jump"
 label_settings = SubResource("LabelSettings_vtrhv")
 vertical_alignment = 1
 
+[node name="VolumeControls" type="Control" parent="UserInterface/PauseMenu" unique_id=1860542565]
+anchors_preset = 0
+offset_left = 721.015
+offset_top = 392.4
+offset_right = 1121.0164
+offset_bottom = 522.4
+script = ExtResource("10_qnd0o")
+
+[node name="VolumeSliderVBox" type="VBoxContainer" parent="UserInterface/PauseMenu/VolumeControls" unique_id=523035765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MusicLabel" type="Label" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=1994319202]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_7ya0v")
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=718252946]
+layout_mode = 2
+theme = ExtResource("5_0vbdt")
+max_value = 1.0
+step = 0.05
+
+[node name="SfxLabel" type="Label" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=1574421645]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_xgcy2")
+horizontal_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=780514183]
+layout_mode = 2
+
 [node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
 script = ExtResource("4_d2dsd")
 destination_label = NodePath("../UserInterface/HUD/DestinationLabel")
@@ -368,3 +417,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.315
 [node name="Enemy" parent="." unique_id=556663533 node_paths=PackedStringArray("target") instance=ExtResource("21_ukdkk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.121765, 37.270752, -62.854965)
 target = NodePath("../Player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=994054274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389.451, -10, -357.674)
+mesh = SubResource("PlaneMesh_7ya0v")
+
+[connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/MusicSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_music_slider_drag_ended"]
+[connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/SfxSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_sfx_slider_drag_ended"]

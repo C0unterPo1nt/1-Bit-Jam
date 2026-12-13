@@ -34,6 +34,7 @@ extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_7ya0v")
 
 [node name="PostProcessCanvas" type="CanvasLayer" parent="." unique_id=2083870355]
+process_mode = 3
 
 [node name="PostProcessLayer" type="ColorRect" parent="PostProcessCanvas" unique_id=444008431]
 material = ExtResource("5_cbbl0")
