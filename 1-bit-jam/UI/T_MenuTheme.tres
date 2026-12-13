@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://UI/F_1980v23P01.ttf" id="1_flj3c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq7lk"]
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0, 0, 0, 0.83137256)
 
 [resource]
 default_font = ExtResource("1_flj3c")
