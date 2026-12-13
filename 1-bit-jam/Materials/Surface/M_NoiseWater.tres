@@ -7,8 +7,8 @@ frequency = 0.1115
 metadata/_preview_in_3d_space_ = true
 
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_642ic"]
-width = 1028
-height = 512
+width = 128
+height = 128
 depth = 128
 noise = SubResource("FastNoiseLite_oyvlw")
 seamless = true

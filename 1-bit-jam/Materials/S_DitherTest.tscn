@@ -13,7 +13,6 @@
 [ext_resource type="Material" uid="uid://d01qpkoyi4cjt" path="res://Materials/Surface/M_Black.tres" id="9_m5wl8"]
 [ext_resource type="Material" uid="uid://dritb3o8t0lwr" path="res://Materials/Surface/M_EmissiveWhite.tres" id="10_8b6rt"]
 [ext_resource type="Material" uid="uid://h478fsn68jvd" path="res://Materials/Surface/M_Cables.tres" id="11_o8aow"]
-[ext_resource type="Material" uid="uid://42etu0hqp8wf" path="res://Materials/Surface/M_TargetCircles.tres" id="13_0pdt7"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7ya0v"]
 material = ExtResource("2_k6e17")
@@ -31,16 +30,6 @@ material = ExtResource("11_o8aow")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
 material = ExtResource("2_fwn08")
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_xgcy2"]
-lightmap_size_hint = Vector2i(33, 15)
-material = ExtResource("13_0pdt7")
-top_radius = 1.0
-bottom_radius = 1.0
-height = 0.2
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_xgcy2"]
-material = ExtResource("13_0pdt7")
 
 [sub_resource type="Environment" id="Environment_fwn08"]
 background_mode = 1
@@ -99,14 +88,6 @@ mesh = SubResource("BoxMesh_xgcy2")
 [node name="Floor" type="MeshInstance3D" parent="Node3D" unique_id=521668924]
 transform = Transform3D(5.745, 0, 0, 0, 5.745, 0, 0, 0, 5.745, 0, -0.9247205, -2.7126787)
 mesh = SubResource("PlaneMesh_7ya0v")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Node3D" unique_id=1762292213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.28244, -0.68449783, 0)
-mesh = SubResource("CylinderMesh_xgcy2")
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="Node3D" unique_id=1313426482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.948392, 0, 2.91224)
-mesh = SubResource("PlaneMesh_xgcy2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1857133649]
 transform = Transform3D(0.8624079, -0.006366577, 0.50617397, -0.45056686, 0.44613013, 0.7732771, -0.23074257, -0.8949455, 0.38187757, 3.4075801, 3.4267697, 0)
