@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
+[ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -293,6 +294,19 @@ label_settings = SubResource("LabelSettings_vtrhv")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label2" type="Label" parent="UserInterface/PauseMenu" unique_id=1794975984]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 303.0
+offset_right = 1292.0
+offset_bottom = 684.0
+text = "WASD: Move
+Space: Jump
+Shift: Brake Boost
+Space near wall: Wall Jump"
+label_settings = SubResource("LabelSettings_vtrhv")
+vertical_alignment = 1
+
 [node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
 script = ExtResource("4_d2dsd")
 destination_label = NodePath("../UserInterface/HUD/DestinationLabel")
@@ -350,3 +364,7 @@ player_ref = NodePath("../Player")
 
 [node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.3159)
+
+[node name="Enemy" parent="." unique_id=556663533 node_paths=PackedStringArray("target") instance=ExtResource("21_ukdkk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.121765, 37.270752, -62.854965)
+target = NodePath("../Player")

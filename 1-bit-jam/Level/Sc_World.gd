@@ -21,6 +21,8 @@ func teleport_player(to: String):
 			location = $DestinationNodeManager/DestinationNodeGoalAmes
 		"sri":
 			location = $DestinationNodeManager/DestinationNodeGoalSRI
+		_:
+			location = $DestinationNodeManager/DestinationNodeGoalSRI
 	$Player.global_position = location.global_position + Vector3(0, 4, 4)
 
 
