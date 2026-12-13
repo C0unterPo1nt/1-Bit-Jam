@@ -1,19 +1,14 @@
 [gd_scene format=3 uid="uid://dyvqjrn8m67rp"]
 
 [ext_resource type="Material" uid="uid://h478fsn68jvd" path="res://Materials/Surface/M_Cables.tres" id="1_a0qoh"]
-[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="1_vcdjb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wq7lk"]
 size = Vector3(30, 2, 100)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlon2"]
-albedo_texture = ExtResource("1_vcdjb")
-texture_filter = 0
-
 [sub_resource type="BoxMesh" id="BoxMesh_vtrhv"]
-material = SubResource("StandardMaterial3D_vlon2")
+material = ExtResource("1_a0qoh")
 size = Vector3(30, 2, 100)
 
 [node name="Obstacle" type="StaticBody3D" unique_id=1305705550]

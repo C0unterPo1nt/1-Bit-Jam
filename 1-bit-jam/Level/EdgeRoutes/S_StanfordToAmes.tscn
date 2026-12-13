@@ -1,9 +1,69 @@
 [gd_scene format=3 uid="uid://cey1y7um3tb51"]
 
-[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="1_sxb7a"]
+[ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="2_on6if"]
+[ext_resource type="PackedScene" uid="uid://ci12xjlvpwfnq" path="res://Level/Platforms/S_PlatformDynamic.tscn" id="2_rhutg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ya0v"]
 
 [node name="StanfordToAmes" type="Node3D" unique_id=1160376435]
 transform = Transform3D(0.9998087, 0, 0.019564487, 0, 1, 0, -0.019564487, 0, 0.9998087, 0, 0, 0)
 
-[node name="Platform" parent="." unique_id=1305705550 instance=ExtResource("1_sxb7a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.890143, 0, -249.90218)
+[node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("2_on6if")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.9062, 25.899078, -228.52379)
+visible = false
+
+[node name="End" type="MeshInstance3D" parent="." unique_id=1423459039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7817135, 0, -499.87735)
+mesh = SubResource("BoxMesh_7ya0v")
+
+[node name="DynamicPlatform" parent="." unique_id=1305705550 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.9998086, 0, -0.019564481, 0, 1, 0, 0.019564481, 0, 0.9998086, 0.61948246, -0.15722275, -12.316636)
+size = Vector3(31.115, 1, 25.505)
+
+[node name="DynamicPlatform2" parent="." unique_id=596542580 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.9998086, 0, -0.019564481, 0, 1, 0, 0.019564481, 0, 0.9998086, 10.003399, -0.15722275, -491.8652)
+size = Vector3(30.125, 1, 38.84)
+
+[node name="DynamicPlatform3" parent="." unique_id=703269622 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.9998086, 0, -0.019564483, 0, 1, 0, 0.019564483, 0, 0.9998086, 8.69439, -0.15722275, -424.97058)
+size = Vector3(28.68, 1, 103.03)
+
+[node name="DynamicPlatform5" parent="." unique_id=1506391972 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.9998086, -0.0034371198, -0.019260198, 1.6298146e-09, 0.98444706, -0.17568153, 0.019564481, 0.17564791, 0.9842587, 1.0294285, 1.5423431, -33.266205)
+size = Vector3(28.43, 2, 38.02)
+
+[node name="DynamicPlatform9" parent="." unique_id=1117899108 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.99221486, 0.12306962, -0.019071665, -0.11576809, 0.9679114, 0.2230365, 0.045908697, -0.21909222, 0.97462356, 4.0871463, 29.399353, -188.19498)
+size = Vector3(20.975, 2, 24.075)
+
+[node name="DynamicPlatform4" parent="." unique_id=745810269 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.996682, 0.07912927, -0.019071655, -0.07290819, 0.97207975, 0.22303653, 0.036187887, -0.220906, 0.9746235, 7.950438, 6.953353, -340.08704)
+size = Vector3(29.41, 2, 78.975)
+
+[node name="DynamicPlatform10" parent="." unique_id=1668588344 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.99618804, 0.085714035, -0.016201762, -0.061936982, 0.8258015, 0.56054944, 0.061426394, -0.5574091, 0.82796246, 5.521137, 16.069727, -215.94041)
+size = Vector3(22.51, 2, 35.19)
+
+[node name="DynamicPlatform13" parent="." unique_id=339435296 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.99668205, 0.065187335, -0.04874196, -0.072908185, 0.98122644, -0.17854723, 0.036187883, 0.1815085, 0.98272336, 4.744035, 31.121094, -270.1925)
+size = Vector3(20, 2, 29.805)
+
+[node name="DynamicPlatform11" parent="." unique_id=2014418231 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.996682, -0.027417693, -0.07663839, -0.07290824, 0.11788923, -0.99034667, 0.036187887, 0.99264836, 0.11549909, 3.023137, 17.084372, -272.82813)
+size = Vector3(14.78, 2, 22.295)
+
+[node name="DynamicPlatform6" parent="." unique_id=1682199880 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.99570256, -0.091914825, -0.011325971, 0.08582187, 0.96175206, -0.26013005, 0.034802582, 0.25804016, 0.96550727, 1.3340027, 5.7349186, -52.318813)
+size = Vector3(23.755, 2, 29.66)
+
+[node name="DynamicPlatform7" parent="." unique_id=1674354310 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.96971476, -0.24334554, 0.020884844, 0.23273475, 0.8947148, -0.38120872, 0.07407947, 0.37452435, 0.92425305, 0.8802815, 18.46952, -86.3877)
+size = Vector3(24.85, 2, 63.625)
+
+[node name="DynamicPlatform12" parent="." unique_id=870660049 instance=ExtResource("2_rhutg")]
+transform = Transform3D(0.09243252, 0.9957114, 0.0038897693, -0.99483085, 0.09251432, -0.041864708, -0.042045027, -1.8626451e-09, 0.99911577, 16.413479, 16.388304, -265.41415)
+size = Vector3(20, 2, 75.855)
+
+[node name="DynamicPlatform8" parent="." unique_id=2077163545 instance=ExtResource("2_rhutg")]
+transform = Transform3D(-0.28755623, 0.95535225, -0.067923196, -0.9574631, -0.28496513, 0.045380235, 0.023998367, 0.07808332, 0.996658, 14.106425, 37.812542, -154.2154)
+size = Vector3(15.91, 2, 74.31)

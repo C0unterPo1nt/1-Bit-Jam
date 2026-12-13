@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ci12xjlvpwfnq"]
+
+[ext_resource type="Script" uid="uid://c237bpwt7llqp" path="res://Level/Platforms/Sc_PlatformDynamic.gd" id="1_5gt2a"]
+[ext_resource type="Material" uid="uid://h478fsn68jvd" path="res://Materials/Surface/M_Cables.tres" id="1_rvybs"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq7lk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xx4j1"]
+size = Vector3(20, 2, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5gt2a"]
+material = ExtResource("1_rvybs")
+size = Vector3(20, 2, 20)
+
+[node name="DynamicPlatform" type="StaticBody3D" unique_id=1305705550]
+physics_material_override = SubResource("PhysicsMaterial_wq7lk")
+script = ExtResource("1_5gt2a")
+material = ExtResource("1_rvybs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2099515064]
+shape = SubResource("BoxShape3D_xx4j1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1628267678]
+mesh = SubResource("BoxMesh_5gt2a")
