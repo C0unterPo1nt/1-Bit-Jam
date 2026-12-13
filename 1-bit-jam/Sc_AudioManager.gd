@@ -21,14 +21,15 @@ func _process(delta: float) -> void:
 	if running:
 		# max rate should basically be 0.1s per step
 		# so some kind of inverse law
-		if run_speed < 10:
-			step_time = 1.5 * (0.004 * 2.7 * pow(run_speed, 2) - 0.4 * 2.7 * run_speed + 10)
-		else:
-			step_time = 0.05 + 2 / (run_speed)
-		print(step_time)
-		if time_since_step > step_time:
-			a_run_player.play()
-			time_since_step = 0.0
+		if run_speed > 1:
+			if run_speed < 10:
+				step_time = 1.5 * (0.004 * 2.7 * pow(run_speed, 2) - 0.4 * 2.7 * run_speed + 10)
+			else:
+				step_time = 0.05 + 2 / (run_speed)
+			#print(step_time)
+			if time_since_step > step_time:
+				a_run_player.play()
+				time_since_step = 0.0
 		time_since_step += delta
 		running = false
 	else:

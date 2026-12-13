@@ -107,6 +107,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if (global_position.y < respawn_height):
+		AudioManager.die()
 		respawn()
 
 
@@ -134,6 +135,7 @@ func _input(event: InputEvent) -> void:
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
+				AudioManager.jump()
 			if event.is_action_released("brake"):
 				brake_boost(project_to_wall(forward_vector()))
 
