@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://2y8u0jds223x"]
+
+[ext_resource type="Script" uid="uid://cdcoocquqi3bq" path="res://Sc_enemy.gd" id="1_iy5tc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pjihq"]
+radius = 2.0
+height = 11.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2coor"]
+albedo_color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pjihq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gaqlg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ukwjk"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjihq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pjihq"]
+radius = 2.0
+height = 11.75
+
+[node name="Enemy" type="RigidBody3D" unique_id=556663533]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+gravity_scale = 0.0
+script = ExtResource("1_iy5tc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1968921451]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.4639315e-09, 0.125)
+mesh = SubResource("CapsuleMesh_pjihq")
+surface_material_override/0 = SubResource("StandardMaterial3D_2coor")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1543897714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.1613822, 4.922057)
+mesh = SubResource("SphereMesh_pjihq")
+surface_material_override/0 = SubResource("StandardMaterial3D_gaqlg")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=734797658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.1613822, 4.922057)
+mesh = SubResource("SphereMesh_pjihq")
+surface_material_override/0 = SubResource("StandardMaterial3D_gaqlg")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=53928910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2303629, 5.162329)
+mesh = SubResource("SphereMesh_ukwjk")
+surface_material_override/0 = SubResource("StandardMaterial3D_pjihq")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1848898674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.2303629, 5.162329)
+mesh = SubResource("SphereMesh_ukwjk")
+surface_material_override/0 = SubResource("StandardMaterial3D_pjihq")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1948177855]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=126158631]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.4639253e-09, 0.125)
+shape = SubResource("CapsuleShape3D_pjihq")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

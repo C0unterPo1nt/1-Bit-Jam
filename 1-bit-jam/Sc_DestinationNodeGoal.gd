@@ -4,9 +4,11 @@ extends Node3D
 signal player_reached_goal()
 
 @export var location_name: String
+@export var enemy: Enemy
 
 var active := false
 var packet_rotation_speed := 0.7
+
 
 @onready var goal_trigger = $GoalTrigger
 
@@ -38,6 +40,7 @@ func _on_goal_trigger_body_entered(body):
 		body.enter_location(self)
 		deactivate()
 		player_reached_goal.emit()
+		enemy.node_target = self
 
 
 func _on_goal_trigger_body_exited(body: Node3D) -> void:
