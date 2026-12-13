@@ -76,6 +76,7 @@ func _physics_process(delta: float) -> void:
 			drag(delta)
 			accelerate_grounded(delta)
 			brake(delta)
+			AudioManager.run(self.velocity.length())
 		IN_AIR:
 			if is_on_floor():
 				state = GROUNDED
@@ -116,6 +117,7 @@ func _input(event: InputEvent) -> void:
 		GROUNDED:
 			if event.is_action_pressed("jump"):
 				velocity.y = jump_velocity
+				AudioManager.jump()
 			if event.is_action_released("brake"):
 				brake_boost(project_to_floor(forward_vector()))
 		IN_AIR:
@@ -126,6 +128,7 @@ func _input(event: InputEvent) -> void:
 					Vector3.UP,
 					(PI / 8) * -Input.get_axis("move_left", "move_right"),
 				)
+				AudioManager.jump()
 			if event.is_action_released("brake"):
 				brake_boost(forward_vector())
 		WALL_RUN:
@@ -173,6 +176,7 @@ func brake_boost(direction: Vector3):
 	is_braking = false
 	velocity += direction * braking_potential
 	braking_potential = 0.0
+	AudioManager.boost()
 
 
 func disable_process():
