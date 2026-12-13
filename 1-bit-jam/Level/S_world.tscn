@@ -339,12 +339,13 @@ transform = Transform3D(-0.9832322, 0, -0.18235818, 0, 1, 0, 0.18235818, 0, -0.9
 transform = Transform3D(0.9998087, 0, 0.019564487, 0, 1, 0, -0.019564487, 0, 0.9998087, 717.0146, -1, -730.6752)
 
 [node name="StanfordToUCLA" parent="Platforms" unique_id=243961738 instance=ExtResource("1_mvfcf")]
-transform = Transform3D(0.9130722, 2.9359663e-15, -0.40779823, -3.5527137e-15, 1, -7.5507217e-16, 0.40779823, 2.138225e-15, 0.9130722, 634.9061, -1.8189894e-12, -445.75647)
+transform = Transform3D(0.92109805, 2.9784234e-15, -0.3893311, -3.5527135e-15, 1, -7.5507217e-16, 0.3893311, 2.0786767e-15, 0.92109805, 629.2296, -1.8189894e-12, -455.6903)
 
 [node name="SRIToUSCB" parent="Platforms" unique_id=909972910 instance=ExtResource("1_alyy1")]
 transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
 
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
+visible = false
 player_ref = NodePath("../Player")
 
 [node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]

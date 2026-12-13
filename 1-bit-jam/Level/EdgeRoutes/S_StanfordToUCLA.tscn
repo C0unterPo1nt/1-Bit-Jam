@@ -1,16 +1,21 @@
 [gd_scene format=3 uid="uid://bd3tprgpq3x8b"]
 
 [ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="1_7g4gd"]
-[ext_resource type="PackedScene" uid="uid://dsy0h7qeonwku" path="res://Level/Platforms/S_PlatformMd.tscn" id="2_qhucq"]
 
 [node name="StanfordToUCLA" type="Node3D" unique_id=243961738]
-transform = Transform3D(0.8808558, -3.1701864e-15, -0.47338498, -3.5527137e-15, 1, 8.881784e-16, 0.47338498, -8.465023e-16, 0.8808558, 0, 0, 0)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 
 [node name="Platform1" parent="." unique_id=1305705550 instance=ExtResource("1_7g4gd")]
-transform = Transform3D(1, -2.646978e-23, 0, 1.323489e-22, 1, 0, 0, -5.293956e-23, 1, 0, 0, 0)
-
-[node name="Platform2" parent="." unique_id=1850909567 instance=ExtResource("2_qhucq")]
-transform = Transform3D(0.99859184, 3.1931977e-15, 0.053048134, 3.5948273e-15, 1, -6.9846294e-16, -0.053048134, -7.5507206e-16, 0.99859184, 8.743561, 0.00012207031, 220.7869)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -28.30859, 14.875, 60.691887)
 
 [node name="Platform3" parent="." unique_id=150810086 instance=ExtResource("1_7g4gd")]
-transform = Transform3D(0.9969997, 3.1931977e-15, 0.07740384, 3.6108028e-15, 1, -6.105198e-16, -0.07740384, -7.5507206e-16, 0.9969997, -7.5294495, 1.9156048e-12, -138.89685)
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 1.9156048e-12, -153.75468)
+
+[node name="Platform3" parent="Platform3" unique_id=803199564 instance=ExtResource("1_7g4gd")]
+transform = Transform3D(0.9999997, 0, 0, 0, 1, 0, 0, 0, 0.9999997, 0, 1.9156048e-12, 449.16077)
+
+[node name="Platform4" parent="." unique_id=1497964258 instance=ExtResource("1_7g4gd")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 26.830898, 14.875, -43.093502)
+
+[node name="Platform5" parent="." unique_id=57350307 instance=ExtResource("1_7g4gd")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 26.830898, 14.875, 180.57704)
