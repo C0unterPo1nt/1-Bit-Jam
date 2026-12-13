@@ -5,31 +5,25 @@
 [node name="UCLAToSRI" type="Node3D" unique_id=1415774020]
 
 [node name="Obstacle4" parent="." unique_id=577247602 instance=ExtResource("3_ykoik")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 21.792446, 15, -313.07974)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 21.792446, 15, -200.07974)
 
 [node name="Obstacle5" parent="." unique_id=482730091 instance=ExtResource("3_ykoik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -420.782)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -342.782)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1978176563]
 transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, -198, 82, -840)
 
 [node name="Obstacle6" parent="." unique_id=1305705550 instance=ExtResource("3_ykoik")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -538.07996)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -393.07996)
 
 [node name="Obstacle7" parent="." unique_id=1830070860 instance=ExtResource("3_ykoik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -659.782)
-
-[node name="Obstacle8" parent="." unique_id=1002349165 instance=ExtResource("3_ykoik")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -790.07996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -673.782)
 
 [node name="Obstacle9" parent="." unique_id=1499958774 instance=ExtResource("3_ykoik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -923.782)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1021.782)
 
 [node name="Obstacle10" parent="." unique_id=1708505332 instance=ExtResource("3_ykoik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1240.782)
-
-[node name="Obstacle11" parent="." unique_id=1416372030 instance=ExtResource("3_ykoik")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 21.792446, 15, -1037.0797)
 
 [node name="Obstacle12" parent="." unique_id=1892819834 instance=ExtResource("3_ykoik")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -1142.08)
@@ -37,5 +31,35 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.
 [node name="Obstacle13" parent="." unique_id=1418068660 instance=ExtResource("3_ykoik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.782013)
 
-[node name="Obstacle14" parent="." unique_id=1936064318 instance=ExtResource("3_ykoik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -227.78201)
+[node name="Obstacle14" parent="." unique_id=1295632104 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -393.08002)
+
+[node name="Obstacle15" parent="." unique_id=1263926402 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -493.07996)
+
+[node name="Obstacle16" parent="." unique_id=1387594670 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -493.08002)
+
+[node name="Obstacle17" parent="." unique_id=456133253 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -592.07996)
+
+[node name="Obstacle18" parent="." unique_id=1010767726 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -592.08)
+
+[node name="Obstacle19" parent="." unique_id=152844608 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -768.07996)
+
+[node name="Obstacle20" parent="." unique_id=195020961 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -768.08)
+
+[node name="Obstacle21" parent="." unique_id=1137941333 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -868.07996)
+
+[node name="Obstacle22" parent="." unique_id=1698505336 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -868.08)
+
+[node name="Obstacle23" parent="." unique_id=1518760567 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -967.07996)
+
+[node name="Obstacle24" parent="." unique_id=1960821990 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -967.08)
