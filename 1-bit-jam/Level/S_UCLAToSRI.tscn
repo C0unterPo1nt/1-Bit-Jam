@@ -1,15 +1,41 @@
 [gd_scene format=3 uid="uid://s58rwrwfeeht"]
 
-[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="1_6xyqi"]
-[ext_resource type="PackedScene" uid="uid://dsy0h7qeonwku" path="res://Level/Platforms/S_PlatformMd.tscn" id="2_pg1e2"]
+[ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="3_ykoik"]
 
 [node name="UCLAToSRI" type="Node3D" unique_id=1415774020]
 
-[node name="Platform1" parent="." unique_id=1305705550 instance=ExtResource("1_6xyqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -253.13184)
+[node name="Obstacle4" parent="." unique_id=577247602 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 21.792446, 15, -313.07974)
 
-[node name="Platform2" parent="." unique_id=365076818 instance=ExtResource("1_6xyqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -744.53284)
+[node name="Obstacle5" parent="." unique_id=482730091 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -420.782)
 
-[node name="Obstacle" parent="." unique_id=1483558425 instance=ExtResource("2_pg1e2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1163.911)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1978176563]
+transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, -198, 82, -840)
+
+[node name="Obstacle6" parent="." unique_id=1305705550 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -538.07996)
+
+[node name="Obstacle7" parent="." unique_id=1830070860 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -659.782)
+
+[node name="Obstacle8" parent="." unique_id=1002349165 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -790.07996)
+
+[node name="Obstacle9" parent="." unique_id=1499958774 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -923.782)
+
+[node name="Obstacle10" parent="." unique_id=1708505332 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1240.782)
+
+[node name="Obstacle11" parent="." unique_id=1416372030 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 21.792446, 15, -1037.0797)
+
+[node name="Obstacle12" parent="." unique_id=1892819834 instance=ExtResource("3_ykoik")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -21.792, 15, -1142.08)
+
+[node name="Obstacle13" parent="." unique_id=1418068660 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.782013)
+
+[node name="Obstacle14" parent="." unique_id=1936064318 instance=ExtResource("3_ykoik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -227.78201)
