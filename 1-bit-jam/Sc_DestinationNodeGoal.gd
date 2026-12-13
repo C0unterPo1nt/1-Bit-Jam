@@ -35,9 +35,14 @@ func deactivate():
 
 func _on_goal_trigger_body_entered(body):
 	if body is Player:
-		body.set_spawn(global_position + Vector3(0,4,0))
+		body.enter_location(self)
 		deactivate()
 		player_reached_goal.emit()
+
+
+func _on_goal_trigger_body_exited(body: Node3D) -> void:
+	if body is Player:
+		body.leave_location()
 
 
 func animate_packet(delta: float):
