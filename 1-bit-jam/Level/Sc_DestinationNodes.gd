@@ -9,7 +9,6 @@ var distance_to_location: float
 var delivery_start_timestamp: int
 var score: int
 
-
 func _ready() -> void:
 	pick_new()
 
@@ -32,8 +31,7 @@ func pick_new():
 
 
 func _on_active_node_player_reached_goal():
-	AudioManager.success()
-	var time_bonus = 60 - ((Time.get_ticks_msec() - delivery_start_timestamp) / 1000)
+	var time_bonus = 60-((Time.get_ticks_msec() - delivery_start_timestamp)/1000)
 	if time_bonus < 0:
 		time_bonus = 0
 	var distance_bonus = distance_to_location / 10

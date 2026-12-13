@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://d34gkuwebohfc"]
 
-[ext_resource type="Material" uid="uid://42etu0hqp8wf" path="res://Materials/Surface/M_TargetCircles.tres" id="1_fv16o"]
+[ext_resource type="Texture2D" uid="uid://camr1gus8b8qx" path="res://Textures/BlueNoise.png" id="1_fv16o"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ce4hc"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4b8io"]
+albedo_texture = ExtResource("1_fv16o")
+texture_filter = 0
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_wq7lk"]
-material = ExtResource("1_fv16o")
+material = SubResource("StandardMaterial3D_4b8io")
 top_radius = 40.0
 bottom_radius = 40.0
 

@@ -7,5 +7,5 @@
 render_priority = 0
 shader = ExtResource("1_c2w74")
 shader_parameter/noise_texture = ExtResource("2_bwwqp")
-shader_parameter/scale = 7.0
+shader_parameter/scale = 5.0
 shader_parameter/rate = 1.0
