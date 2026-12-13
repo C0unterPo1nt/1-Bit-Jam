@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
+[ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
+
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -52,6 +54,10 @@ font_size = 74
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
 font_size = 76
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
+material = ExtResource("22_ipkax")
+size = Vector2(1000, 2500)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 process_mode = 1
@@ -374,3 +380,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.315
 [node name="LittleGuy" parent="." unique_id=556663533 node_paths=PackedStringArray("target") instance=ExtResource("21_ukdkk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.121765, 37.270752, -62.854965)
 target = NodePath("../Player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=994054274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389.451, -10, -357.674)
+mesh = SubResource("PlaneMesh_7ya0v")
