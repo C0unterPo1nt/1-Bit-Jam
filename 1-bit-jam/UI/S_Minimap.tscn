@@ -190,7 +190,7 @@ offset_right = 375.0
 offset_bottom = 193.0
 theme_override_fonts/font = ExtResource("5_iesdn")
 theme_override_font_sizes/font_size = 200
-text = "M"
+text = "RMB"
 
 [node name="Map Labels" type="Control" parent="." unique_id=2063578400]
 visible = false
