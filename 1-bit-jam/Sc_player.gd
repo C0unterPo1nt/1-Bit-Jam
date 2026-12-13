@@ -108,6 +108,7 @@ func _physics_process(delta: float) -> void:
 			gravity(delta)
 			brake(delta)
 			snap_to_wall()
+			AudioManager.run(self.velocity.length())
 		GOD_MODE:
 			velocity = input_direction * god_speed
 
