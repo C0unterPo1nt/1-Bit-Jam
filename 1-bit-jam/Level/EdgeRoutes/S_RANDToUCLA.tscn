@@ -1,12 +1,97 @@
 [gd_scene format=3 uid="uid://cdemilg0y2f1y"]
 
-[ext_resource type="PackedScene" uid="uid://03l8wkq4pr8w" path="res://Level/Platforms/S_PlatformLg.tscn" id="1_t38al"]
-[ext_resource type="PackedScene" uid="uid://dsy0h7qeonwku" path="res://Level/Platforms/S_PlatformMd.tscn" id="2_f718o"]
+[ext_resource type="PackedScene" uid="uid://dny5ac7sh5cvm" path="res://Level/Platforms/S_PlatformSmRotating.tscn" id="1_4nap6"]
+[ext_resource type="PackedScene" uid="uid://c078e1a87rsxt" path="res://Level/Platforms/S_PlatformSmMoving.tscn" id="2_f718o"]
 
 [node name="RandToUCLA" type="Node3D" unique_id=335310705]
 
-[node name="Platform1" parent="." unique_id=1305705550 instance=ExtResource("1_t38al")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -248.94638)
+[node name="RotatingPlatform1" parent="." unique_id=1305705550 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -49.47671)
 
-[node name="Obstacle" parent="." unique_id=283870642 instance=ExtResource("2_f718o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -623.999)
+[node name="RotatingPlatform2" parent="." unique_id=589533101 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -154.35954)
+rotation_speed = -0.1
+
+[node name="RotatingPlatform3" parent="." unique_id=57051434 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -259.50952)
+
+[node name="RotatingPlatform4" parent="." unique_id=1781496886 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -366.18594)
+rotation_speed = -0.1
+
+[node name="RotatingPlatform5" parent="." unique_id=1057063231 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -472.83795)
+
+[node name="RotatingPlatform6" parent="." unique_id=1770326067 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -579.5316)
+rotation_speed = -0.1
+
+[node name="RotatingPlatform7" parent="." unique_id=1626029390 instance=ExtResource("1_4nap6")]
+transform = Transform3D(1.0000241, 0, 0, 0, 1.0000241, 0, 0, 0, 1, 0, 0.7053528, -686.0913)
+
+[node name="MovingPlatform" parent="." unique_id=1193977317 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -49.721237)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 6.0
+
+[node name="MovingPlatform2" parent="." unique_id=1029538864 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -154.28397)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 7.0
+
+[node name="MovingPlatform3" parent="." unique_id=1799366736 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -259.86023)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 8.0
+
+[node name="MovingPlatform4" parent="." unique_id=1720077332 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -366.393)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 9.0
+
+[node name="MovingPlatform5" parent="." unique_id=1094088055 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -472.8295)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 8.0
+
+[node name="MovingPlatform6" parent="." unique_id=1538555229 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -579.3407)
+ending_pos = Vector3(50, 0, 0)
+movement_time = 7.0
+
+[node name="MovingPlatform7" parent="." unique_id=474280595 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.929806, 0, -684.93854)
+ending_pos = Vector3(50, 0, 0)
+
+[node name="MovingPlatform8" parent="." unique_id=1691936785 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -49.721237)
+ending_pos = Vector3(-50, 0, 0)
+
+[node name="MovingPlatform9" parent="." unique_id=452559310 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -154.28397)
+ending_pos = Vector3(-50, 0, 0)
+movement_time = 7.0
+
+[node name="MovingPlatform10" parent="." unique_id=451552556 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -259.86023)
+ending_pos = Vector3(-50, 0, 0)
+movement_time = 8.0
+
+[node name="MovingPlatform11" parent="." unique_id=1518470328 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -366.393)
+ending_pos = Vector3(-50, 0, 0)
+movement_time = 9.0
+
+[node name="MovingPlatform12" parent="." unique_id=728328267 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -472.8295)
+ending_pos = Vector3(-50, 0, 0)
+movement_time = 8.0
+
+[node name="MovingPlatform13" parent="." unique_id=1636333633 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -579.3407)
+ending_pos = Vector3(-50, 0, 0)
+movement_time = 7.0
+
+[node name="MovingPlatform14" parent="." unique_id=1927703057 instance=ExtResource("2_f718o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.71569, 0, -684.93854)
+ending_pos = Vector3(-50, 0, 0)
