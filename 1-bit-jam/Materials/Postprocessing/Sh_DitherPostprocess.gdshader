@@ -125,7 +125,7 @@ void fragment() {
     //COLOR.r = threshold;
 	
 	vec3 col = texture(screen_texture, SCREEN_UV).rgb;
-    //COLOR.rgb = col;
+    COLOR.rgb = col;
     
     // 1-bit dither by how bright each pixel is
     // https://stackoverflow.com/questions/596216/formula-to-determine-perceived-brightness-of-rgb-color
