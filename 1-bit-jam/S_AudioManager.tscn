@@ -12,7 +12,10 @@
 script = ExtResource("1_cfypu")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2036779513]
+process_mode = 3
 stream = ExtResource("2_ju86n")
+autoplay = true
+bus = &"Music"
 parameters/looping = true
 
 [node name="RunPlayer" type="AudioStreamPlayer" parent="." unique_id=1483182670]

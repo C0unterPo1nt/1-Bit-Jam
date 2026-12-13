@@ -5,6 +5,7 @@ uniform sampler3D noise;
 uniform float dark = 0.0;
 uniform float bright = 1.0;
 uniform float speed = 0.0;
+uniform vec2 scale = vec2(1.0,1.0);
 
 void vertex() {
     // Called for every vertex the material is visible on.
@@ -16,7 +17,7 @@ void fragment() {
     
     float color = texture(
         noise, vec3(
-            UV / 2.0 + 0.5, TIME*speed/360.0
+            UV * scale / 2.0 + 0.5, TIME*speed/360.0
             ) 
         ).x;
     float diff = bright - dark;
