@@ -2,7 +2,7 @@ extends Node3D
 
 
 func _ready() -> void:
-	Console.add_command("teleport", teleport_player, ["to"], 1)
+	Console.add_command("tp", teleport_player, ["to"], 1)
 	Console.add_command_autocomplete_list("tp", ["stanford", "ucla", "ucsb", "rand", "ames", "sri"])
 
 
