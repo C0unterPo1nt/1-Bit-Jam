@@ -2,22 +2,30 @@
 
 [ext_resource type="Script" uid="uid://bb12ayppmij4f" path="res://Sc_AudioManager.gd" id="1_cfypu"]
 [ext_resource type="AudioStream" uid="uid://cah71vvsgcbnw" path="res://Sounds/Music/JungleJam3.mp3" id="2_ju86n"]
+[ext_resource type="AudioStream" uid="uid://cr3skwdre66wd" path="res://Sounds/Effects/Footstep.mp3" id="3_83gxa"]
+[ext_resource type="AudioStream" uid="uid://bhlnyf2m2tdrk" path="res://Sounds/Effects/Jump.mp3" id="4_uvba2"]
+[ext_resource type="AudioStream" uid="uid://2ym67uadtof7" path="res://Sounds/Effects/Boost.mp3" id="5_vv31j"]
+[ext_resource type="AudioStream" uid="uid://comhdq4d1ax0y" path="res://Sounds/Effects/Die.mp3" id="6_rh2me"]
+[ext_resource type="AudioStream" uid="uid://nvv5qo72xokx" path="res://Sounds/Effects/Success.mp3" id="7_78vk3"]
 
 [node name="AudioManager" type="Node" unique_id=443321011]
 script = ExtResource("1_cfypu")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2036779513]
 stream = ExtResource("2_ju86n")
-bus = &"Music"
 parameters/looping = true
 
 [node name="RunPlayer" type="AudioStreamPlayer" parent="." unique_id=1483182670]
+stream = ExtResource("3_83gxa")
 
 [node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1898935241]
-bus = &"SFX"
+stream = ExtResource("4_uvba2")
 
 [node name="BoostPlayer" type="AudioStreamPlayer" parent="." unique_id=1933161917]
-bus = &"SFX"
+stream = ExtResource("5_vv31j")
 
 [node name="DiePlayer" type="AudioStreamPlayer" parent="." unique_id=1538112388]
-bus = &"SFX"
+stream = ExtResource("6_rh2me")
+
+[node name="SuccessPlayer" type="AudioStreamPlayer" parent="." unique_id=1302417322]
+stream = ExtResource("7_78vk3")
