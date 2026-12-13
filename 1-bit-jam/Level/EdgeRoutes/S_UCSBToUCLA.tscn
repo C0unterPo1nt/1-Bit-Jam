@@ -5,10 +5,25 @@
 [node name="UCSBToUCLA" type="Node3D" unique_id=1074993652]
 
 [node name="Obstacle" parent="." unique_id=1305705550 instance=ExtResource("1_tm582")]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -194.76556)
+transform = Transform3D(0.49999994, -0.49999997, 0.7071067, 0.7071067, 0.70710677, 0, -0.49999994, 0.49999997, 0.7071067, 62.624878, 0, -275.5191)
 
-[node name="Obstacle2" parent="." unique_id=301985288 instance=ExtResource("1_tm582")]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, -49.85324)
+[node name="Obstacle2" parent="." unique_id=731550394 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.49999994, 0.49999997, 0.7071067, -0.7071067, 0.70710677, 0, -0.49999994, -0.49999997, 0.7071067, -63.387604, 0, -109.42749)
 
-[node name="Obstacle3" parent="." unique_id=1800432386 instance=ExtResource("1_tm582")]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -330.80576)
+[node name="Obstacle5" parent="." unique_id=1764871649 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.49999994, 0.49999997, -0.7071067, -0.7071067, 0.70710677, 0, 0.49999994, 0.49999997, 0.7071067, -63.387604, 0, -275.51892)
+
+[node name="Obstacle6" parent="." unique_id=1620897369 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.49999994, -0.49999997, -0.7071067, 0.7071067, 0.70710677, 0, 0.49999994, -0.49999997, 0.7071067, 62.624878, 0, -109.42744)
+
+[node name="Obstacle7" parent="." unique_id=1518987761 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -91.70773, 0, -192.75015)
+
+[node name="Obstacle8" parent="." unique_id=1430888413 instance=ExtResource("1_tm582")]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 90.74655, 0, -192.75015)
+
+[node name="Obstacle9" parent="." unique_id=218983273 instance=ExtResource("1_tm582")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.288685)
+
+[node name="Obstacle10" parent="." unique_id=1790767411 instance=ExtResource("1_tm582")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -330.55338)
