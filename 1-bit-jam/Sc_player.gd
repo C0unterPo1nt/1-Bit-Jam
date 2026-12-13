@@ -32,6 +32,7 @@ var state := GROUNDED:
 				wall_run_trajectory = project_to_wall(velocity)
 				wall_run_trajectory.y = 0
 				wall_run_trajectory = wall_run_trajectory.normalized()
+				velocity.y = 0
 				gravity_scale = wall_run_gravity
 		state = new_state
 var input_accel := 80.0
