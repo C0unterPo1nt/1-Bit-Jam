@@ -36,7 +36,7 @@ var state := GROUNDED:
 				gravity_scale = wall_run_gravity
 		state = new_state
 var input_accel := 80.0
-var speed_limit := 60.0
+var speed_limit := 100.0
 var jump_velocity := 10.0
 var jump_strafe := 10.0
 var remaining_air_jumps := 0
@@ -49,10 +49,10 @@ var wall_rejection_speed := 2.0
 var god_speed := 100.0
 var is_braking := false
 var braking_potential := 0.0
-var braking_accel := 50.0
+var braking_accel := 200.0
 var braking_threshold := 5.0
 var wall_run_gravity := .55
-var arial_gravity := 1.0
+var arial_gravity := 2.0
 var gravity_scale := 1.0
 var respawn_location: Vector3
 var current_location: DestinationNodeGoal:
@@ -87,6 +87,7 @@ func _physics_process(delta: float) -> void:
 					state = WALL_RUN
 					return
 			gravity(delta)
+			brake(delta)
 		WALL_RUN:
 			if !is_on_wall():
 				state = IN_AIR
@@ -108,6 +109,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if (global_position.y < respawn_height):
+		AudioManager.die()
 		respawn()
 
 
@@ -135,6 +137,7 @@ func _input(event: InputEvent) -> void:
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
+				AudioManager.jump()
 			if event.is_action_released("brake"):
 				brake_boost(project_to_wall(forward_vector()))
 

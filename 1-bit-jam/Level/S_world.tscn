@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
+[ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -346,3 +347,6 @@ transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.970
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
 visible = false
 player_ref = NodePath("../Player")
+
+[node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.3159)
