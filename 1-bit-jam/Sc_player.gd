@@ -32,9 +32,9 @@ var state := GROUNDED:
 				gravity_scale = arial_gravity
 			WALL_RUN:
 				wall_run_trajectory = project_to_wall(velocity)
-				wall_run_trajectory.y = 0
+				wall_run_trajectory.y = max(velocity.y, 0.0)
 				wall_run_trajectory = wall_run_trajectory.normalized()
-				velocity.y = 0
+				velocity.y = max(velocity.y, 0.0)
 				gravity_scale = wall_run_gravity
 		state = new_state
 var input_accel := 80.0
@@ -72,6 +72,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	#print(state)
 	handle_move_input()
 	match state:
 		GROUNDED:

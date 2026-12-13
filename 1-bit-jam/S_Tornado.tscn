@@ -65,7 +65,7 @@ shadow_mesh = SubResource("ArrayMesh_s6wxq")
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1252352502]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
 cast_shadow = 0
-amount = 500
+amount = 150
 lifetime = 10.0
 speed_scale = 2.0
 local_coords = true
@@ -90,5 +90,5 @@ tangential_accel_min = -100.0
 tangential_accel_max = 100.0
 angle_min = -180.0
 angle_max = 180.0
-scale_amount_min = 4.0
-scale_amount_max = 4.0
+scale_amount_min = 5.0
+scale_amount_max = 5.0

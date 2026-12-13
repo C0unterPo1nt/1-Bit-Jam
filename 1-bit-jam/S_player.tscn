@@ -15,6 +15,7 @@ point_count = 3
 height = 4.0
 
 [node name="Player" type="CharacterBody3D" unique_id=1207697515]
+floor_snap_length = 0.4
 script = ExtResource("1_k7dw5")
 accel_curve = SubResource("Curve_k7dw5")
 drag_curve = SubResource("Curve_qatlu")
