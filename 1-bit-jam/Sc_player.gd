@@ -24,6 +24,8 @@ var state := GROUNDED:
 		match state:
 			GROUNDED:
 				is_braking = false
+			IN_AIR:
+				remaining_air_brakes = maximum_air_brakes
 		match new_state:
 			IN_AIR:
 				remaining_air_jumps = 1
@@ -40,7 +42,7 @@ var speed_limit := 100.0
 var jump_velocity := 10.0
 var jump_strafe := 10.0
 var remaining_air_jumps := 0
-var wall_kick_velocity := 12.0
+var wall_kick_velocity := 20.0
 var drag_coefficient := 20.0
 var wall_run_trajectory: Vector3
 var wall_normal: Vector3
@@ -48,6 +50,8 @@ var min_wall_run_velocity := 1.0
 var wall_rejection_speed := 2.0
 var god_speed := 100.0
 var is_braking := false
+var maximum_air_brakes := 1
+var remaining_air_brakes := maximum_air_brakes
 var braking_potential := 0.0
 var braking_accel := 200.0
 var braking_threshold := 5.0
@@ -133,7 +137,12 @@ func _input(event: InputEvent) -> void:
 				)
 				AudioManager.jump()
 			if event.is_action_released("brake"):
-				brake_boost(forward_vector())
+				if remaining_air_brakes > 0:
+					remaining_air_brakes -= 1
+					brake_boost(forward_vector())
+				else:
+					is_braking = false
+					braking_potential = 0.0
 		WALL_RUN:
 			if event.is_action_pressed("jump"):
 				velocity += wall_kick_velocity * (get_wall_normal() + Vector3.UP).normalized()
