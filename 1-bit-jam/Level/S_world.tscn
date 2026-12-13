@@ -24,7 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
 
-
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
 fog_mode = 1
@@ -39,6 +38,10 @@ albedo_texture = ExtResource("7_alyy1")
 [sub_resource type="PlaneMesh" id="PlaneMesh_wq7lk"]
 material = SubResource("StandardMaterial3D_ywwyq")
 center_offset = Vector3(0.5, 0, -0.1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
+material = ExtResource("22_ipkax")
+size = Vector2(1000, 2500)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq7lk"]
 
@@ -61,10 +64,6 @@ font_size = 40
 
 [sub_resource type="LabelSettings" id="LabelSettings_xgcy2"]
 font_size = 40
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_7ya0v"]
-material = ExtResource("22_ipkax")
-size = Vector2(1000, 2500)
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 process_mode = 1
@@ -111,6 +110,78 @@ gizmo_extents = 100.0
 transform = Transform3D(6000, 0, 0, 0, 1, 0, 0, 0, 6000, 580.42285, 0, -340.59045)
 visible = false
 mesh = SubResource("PlaneMesh_wq7lk")
+
+[node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
+script = ExtResource("4_d2dsd")
+destination_label = NodePath("../UserInterface/HUD/DestinationLabel")
+score_label = NodePath("../UserInterface/HUD/ScoreLabel")
+
+[node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1496869575 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+location_name = "UCSB"
+enemy = NodePath("../../LittleGuy")
+
+[node name="DestinationNodeGoalAmes" parent="DestinationNodeManager" unique_id=147043145 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
+location_name = "Ames"
+enemy = NodePath("../../LittleGuy")
+
+[node name="DestinationNodeGoalSRI" parent="DestinationNodeManager" unique_id=1885163551 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
+location_name = "SRI"
+enemy = NodePath("../../LittleGuy")
+
+[node name="DestinationNodeGoalStanford" parent="DestinationNodeManager" unique_id=526711360 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)
+location_name = "Stanford"
+enemy = NodePath("../../LittleGuy")
+
+[node name="DestinationNodeGoalUCLA" parent="DestinationNodeManager" unique_id=1103689807 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.112, 0, -83.429)
+location_name = "UCLA"
+enemy = NodePath("../../LittleGuy")
+
+[node name="DestinationNodeGoalRAND" parent="DestinationNodeManager" unique_id=1275991093 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.15, 0, 733.988)
+location_name = "RAND"
+enemy = NodePath("../../LittleGuy")
+
+[node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
+
+[node name="UCLAToSRI" parent="Platforms" unique_id=1415774020 instance=ExtResource("6_i0jae")]
+transform = Transform3D(0.99898577, 0, 0.04502695, 0, 1, 0, -0.04502695, 0, 0.99898577, 451.6666, -0.00024414063, -133.73192)
+
+[node name="AmesToSRI" parent="Platforms" unique_id=373181269 instance=ExtResource("10_4b8io")]
+transform = Transform3D(0.5572328, 0, 0.83035624, 0, 1, 0, -0.83035624, 0, 0.5572328, 665.5709, 0, -1294.2441)
+
+[node name="UCSBToUCLA" parent="Platforms" unique_id=1074993652 instance=ExtResource("1_4b8io")]
+transform = Transform3D(0.1647481, 0, -0.9863357, 0, 1, 0, 0.9863357, 0, 0.1647481, 41.99005, 0, -5.2305202)
+
+[node name="RandToUCLA" parent="Platforms" unique_id=335310705 instance=ExtResource("1_7jodt")]
+transform = Transform3D(-0.9832322, 0, -0.18235818, 0, 1, 0, 0.18235818, 0, -0.9832322, 479.66492, 0, -34.059082)
+
+[node name="StanfordToAmes" parent="Platforms" unique_id=1160376435 instance=ExtResource("2_4b8io")]
+transform = Transform3D(0.9998087, 0, 0.019564487, 0, 1, 0, -0.019564487, 0, 0.9998087, 717.0146, -1, -730.6752)
+
+[node name="StanfordToUCLA" parent="Platforms" unique_id=243961738 instance=ExtResource("1_mvfcf")]
+transform = Transform3D(0.92109805, 2.9784234e-15, -0.3893311, -3.5527135e-15, 1, -7.5507217e-16, 0.3893311, 2.0786767e-15, 0.92109805, 629.2296, -1.8189894e-12, -455.6903)
+
+[node name="SRIToUSCB" parent="Platforms" unique_id=909972910 instance=ExtResource("1_alyy1")]
+transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
+
+[node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
+visible = false
+player_ref = NodePath("../Player")
+
+[node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.3159)
+
+[node name="LittleGuy" parent="." unique_id=556663533 node_paths=PackedStringArray("target") instance=ExtResource("21_ukdkk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.121765, 37.270752, -62.854965)
+target = NodePath("../Player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=994054274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389.451, -10, -357.674)
+mesh = SubResource("PlaneMesh_7ya0v")
 
 [node name="UserInterface" type="Control" parent="." unique_id=251719283]
 layout_mode = 3
@@ -356,78 +427,6 @@ horizontal_alignment = 1
 
 [node name="SfxSlider" type="HSlider" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=780514183]
 layout_mode = 2
-
-[node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
-script = ExtResource("4_d2dsd")
-destination_label = NodePath("../UserInterface/HUD/DestinationLabel")
-score_label = NodePath("../UserInterface/HUD/ScoreLabel")
-
-[node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1496869575 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-location_name = "UCSB"
-enemy = NodePath("../../LittleGuy")
-
-[node name="DestinationNodeGoalAmes" parent="DestinationNodeManager" unique_id=147043145 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
-location_name = "Ames"
-enemy = NodePath("../../LittleGuy")
-
-[node name="DestinationNodeGoalSRI" parent="DestinationNodeManager" unique_id=1885163551 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
-location_name = "SRI"
-enemy = NodePath("../../LittleGuy")
-
-[node name="DestinationNodeGoalStanford" parent="DestinationNodeManager" unique_id=526711360 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)
-location_name = "Stanford"
-enemy = NodePath("../../LittleGuy")
-
-[node name="DestinationNodeGoalUCLA" parent="DestinationNodeManager" unique_id=1103689807 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.112, 0, -83.429)
-location_name = "UCLA"
-enemy = NodePath("../../LittleGuy")
-
-[node name="DestinationNodeGoalRAND" parent="DestinationNodeManager" unique_id=1275991093 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.15, 0, 733.988)
-location_name = "RAND"
-enemy = NodePath("../../LittleGuy")
-
-[node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
-
-[node name="UCLAToSRI" parent="Platforms" unique_id=1415774020 instance=ExtResource("6_i0jae")]
-transform = Transform3D(0.99898577, 0, 0.04502695, 0, 1, 0, -0.04502695, 0, 0.99898577, 451.6666, -0.00024414063, -133.73192)
-
-[node name="AmesToSRI" parent="Platforms" unique_id=373181269 instance=ExtResource("10_4b8io")]
-transform = Transform3D(0.5572328, 0, 0.83035624, 0, 1, 0, -0.83035624, 0, 0.5572328, 665.5709, 0, -1294.2441)
-
-[node name="UCSBToUCLA" parent="Platforms" unique_id=1074993652 instance=ExtResource("1_4b8io")]
-transform = Transform3D(0.1647481, 0, -0.9863357, 0, 1, 0, 0.9863357, 0, 0.1647481, 41.99005, 0, -5.2305202)
-
-[node name="RandToUCLA" parent="Platforms" unique_id=335310705 instance=ExtResource("1_7jodt")]
-transform = Transform3D(-0.9832322, 0, -0.18235818, 0, 1, 0, 0.18235818, 0, -0.9832322, 479.66492, 0, -34.059082)
-
-[node name="StanfordToAmes" parent="Platforms" unique_id=1160376435 instance=ExtResource("2_4b8io")]
-transform = Transform3D(0.9998087, 0, 0.019564487, 0, 1, 0, -0.019564487, 0, 0.9998087, 717.0146, -1, -730.6752)
-
-[node name="StanfordToUCLA" parent="Platforms" unique_id=243961738 instance=ExtResource("1_mvfcf")]
-transform = Transform3D(0.92109805, 2.9784234e-15, -0.3893311, -3.5527135e-15, 1, -7.5507217e-16, 0.3893311, 2.0786767e-15, 0.92109805, 629.2296, -1.8189894e-12, -455.6903)
-
-[node name="SRIToUSCB" parent="Platforms" unique_id=909972910 instance=ExtResource("1_alyy1")]
-transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
-
-[node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
-visible = false
-player_ref = NodePath("../Player")
-
-[node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 625.366, 25.899078, -1004.3159)
-
-[node name="LittleGuy" parent="." unique_id=556663533 node_paths=PackedStringArray("target") instance=ExtResource("21_ukdkk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.121765, 37.270752, -62.854965)
-target = NodePath("../Player")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=994054274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389.451, -10, -357.674)
-mesh = SubResource("PlaneMesh_7ya0v")
 
 [connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/MusicSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_music_slider_drag_ended"]
 [connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/SfxSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_sfx_slider_drag_ended"]
