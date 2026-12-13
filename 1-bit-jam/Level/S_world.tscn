@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://s58rwrwfeeht" path="res://Level/S_UCLAToSRI.tscn" id="6_i0jae"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
 [ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="8_fiv7i"]
+[ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 
@@ -43,6 +44,9 @@ font_size = 27
 font_size = 48
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqypj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_66n6t"]
+font_size = 74
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
 font_size = 76
@@ -235,6 +239,27 @@ offset_bottom = 301.0
 theme = ExtResource("5_0vbdt")
 theme_override_font_sizes/font_size = 50
 text = "Score: 0"
+
+[node name="PauseGlyph" type="HBoxContainer" parent="UserInterface/HUD" unique_id=697901402]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.883
+anchor_right = 1.0
+anchor_bottom = 0.14500001
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/HUD/PauseGlyph" unique_id=718520530]
+layout_mode = 2
+texture = ExtResource("8_s7uon")
+
+[node name="Label" type="Label" parent="UserInterface/HUD/PauseGlyph" unique_id=1903048728]
+layout_mode = 2
+text = "P"
+label_settings = SubResource("LabelSettings_66n6t")
 
 [node name="PauseMenu" type="Control" parent="UserInterface" unique_id=1423143235]
 process_mode = 3
