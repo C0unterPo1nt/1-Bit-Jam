@@ -294,6 +294,19 @@ label_settings = SubResource("LabelSettings_vtrhv")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label2" type="Label" parent="UserInterface/PauseMenu" unique_id=1794975984]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 303.0
+offset_right = 1292.0
+offset_bottom = 684.0
+text = "WASD: Move
+Space: Jump
+Shift: Brake Boost
+Space near wall: Wall Jump"
+label_settings = SubResource("LabelSettings_vtrhv")
+vertical_alignment = 1
+
 [node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
 script = ExtResource("4_d2dsd")
 destination_label = NodePath("../UserInterface/HUD/DestinationLabel")
