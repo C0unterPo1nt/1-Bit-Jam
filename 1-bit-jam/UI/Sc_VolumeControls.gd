@@ -20,10 +20,13 @@ func _on_music_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		AudioServer.set_bus_volume_db(
 			AudioServer.get_bus_index("Music"),
-			linear_to_db($Slider.value),
+			linear_to_db($VolumeSliderVBox/MusicSlider.value),
 		)
 
 
 func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
-		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db($Slider.value))
+		AudioServer.set_bus_volume_db(
+			AudioServer.get_bus_index("SFX"),
+			linear_to_db($VolumeSliderVBox/SfxSlider.value),
+		)
