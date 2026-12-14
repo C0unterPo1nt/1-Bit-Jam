@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jmx4hcsnjn3o"]
 
 [ext_resource type="PackedScene" uid="uid://ci12xjlvpwfnq" path="res://Level/Platforms/S_PlatformDynamic.tscn" id="1_ce4hc"]
+[ext_resource type="Material" uid="uid://oultu4f24eka" path="res://Materials/Surface/M_Servers.tres" id="2_dfiq3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7ya0v"]
 
@@ -73,6 +74,7 @@ size = Vector3(11.19, 2, 37.025)
 [node name="DynamicPlatform14" parent="." unique_id=1055993027 instance=ExtResource("1_ce4hc")]
 transform = Transform3D(1, 0, 0, 0, 0.20726258, -0.9782854, 0, 0.9782854, 0.20726258, 11.73045, 36.0038, -166.43274)
 size = Vector3(11.875, 2, 19.685)
+material = ExtResource("2_dfiq3")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1486959702]
 transform = Transform3D(1, 0, 0, 0, -0.9380589, -0.34647602, 0, 0.34647602, -0.9380589, 14.635965, 27.43713, -185.1492)

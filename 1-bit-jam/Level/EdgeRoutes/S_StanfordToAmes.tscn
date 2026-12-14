@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="2_on6if"]
 [ext_resource type="PackedScene" uid="uid://ci12xjlvpwfnq" path="res://Level/Platforms/S_PlatformDynamic.tscn" id="2_rhutg"]
+[ext_resource type="Material" uid="uid://oultu4f24eka" path="res://Materials/Surface/M_Servers.tres" id="3_4hq1i"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7ya0v"]
 
@@ -51,6 +52,7 @@ size = Vector3(20, 2, 29.805)
 [node name="DynamicPlatform11" parent="." unique_id=2014418231 instance=ExtResource("2_rhutg")]
 transform = Transform3D(0.996682, -0.027417693, -0.07663839, -0.07290824, 0.11788923, -0.99034667, 0.036187887, 0.99264836, 0.11549909, 3.023137, 17.084372, -272.82813)
 size = Vector3(14.78, 2, 22.295)
+material = ExtResource("3_4hq1i")
 
 [node name="DynamicPlatform6" parent="." unique_id=1682199880 instance=ExtResource("2_rhutg")]
 transform = Transform3D(0.99570256, -0.091914825, -0.011325971, 0.08582187, 0.96175206, -0.26013005, 0.034802582, 0.25804016, 0.96550727, 1.3340027, 5.7349186, -52.318813)

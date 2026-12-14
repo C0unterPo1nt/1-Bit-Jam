@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://l0qh3yx4vw1g"]
 
-[ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="1_5xpxb"]
+[ext_resource type="Material" uid="uid://cc48xejvjletc" path="res://Materials/Surface/M_Servers2.tres" id="1_5xpxb"]
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="2_he2k0"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_s6wxq"]
