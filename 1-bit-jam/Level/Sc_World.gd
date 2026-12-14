@@ -1,5 +1,4 @@
-extends Node3D
-
+class_name World extends Node3D
 
 func _ready() -> void:
 	Console.add_command("tp", teleport_player, ["to"], 1)
@@ -24,6 +23,7 @@ func teleport_player(to: String):
 		_:
 			location = $DestinationNodeManager/DestinationNodeGoalSRI
 	$Player.global_position = location.global_position + Vector3(0, 4, 4)
+	$Player.velocity = Vector3.ZERO
 
 
 func _input(event: InputEvent) -> void:
