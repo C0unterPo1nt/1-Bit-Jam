@@ -9,6 +9,7 @@ var step_time: float = 0.0
 @onready var a_boost_player: AudioStreamPlayer = $BoostPlayer
 @onready var a_die_player: AudioStreamPlayer = $DiePlayer
 @onready var a_success_player: AudioStreamPlayer = $SuccessPlayer
+@onready var a_slide_player: AudioStreamPlayer = $SlidePlayer
 
 
 # Called when the node enters the scene tree for the first time.

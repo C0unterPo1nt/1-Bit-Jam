@@ -510,7 +510,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="UserInterface/IntroSequence" unique_id=854773045]
-wait_time = 1.2999999999999998
+wait_time = 1.2
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/IntroSequence" unique_id=1957948144]
 material = SubResource("ShaderMaterial_prvat")
