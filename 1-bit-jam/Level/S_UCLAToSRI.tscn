@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://s58rwrwfeeht"]
 
+[ext_resource type="PackedScene" uid="uid://ci12xjlvpwfnq" path="res://Level/Platforms/S_PlatformDynamic.tscn" id="2_pg1e2"]
 [ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="3_ykoik"]
 
 [node name="UCLAToSRI" type="Node3D" unique_id=1415774020]
@@ -15,9 +16,6 @@ transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, -198
 
 [node name="Obstacle6" parent="." unique_id=1305705550 instance=ExtResource("3_ykoik")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.792, 15, -393.07996)
-
-[node name="Obstacle7" parent="." unique_id=1830070860 instance=ExtResource("3_ykoik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -673.782)
 
 [node name="Obstacle9" parent="." unique_id=1499958774 instance=ExtResource("3_ykoik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1021.782)
@@ -63,3 +61,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -14.
 
 [node name="Obstacle24" parent="." unique_id=1960821990 instance=ExtResource("3_ykoik")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 16, 15, -967.08)
+
+[node name="DynamicPlatform" parent="." unique_id=2096790504 instance=ExtResource("2_pg1e2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -683)
+size = Vector3(30, 20, 100)

@@ -17,7 +17,6 @@
 [ext_resource type="ArrayMesh" uid="uid://q1kn6crb37rh" path="res://Models/OBJ/Ob_Gothic.obj" id="6_w1cna"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
 [ext_resource type="Material" uid="uid://d01qpkoyi4cjt" path="res://Materials/Surface/M_Black.tres" id="7_u2kli"]
-[ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="8_fiv7i"]
 [ext_resource type="Material" uid="uid://4h0d8ci8c8el" path="res://Materials/Surface/M_Grey50.tres" id="8_fra5v"]
 [ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
 [ext_resource type="Material" uid="uid://c0d28yb6v0wpl" path="res://Materials/Surface/M_White.tres" id="9_385ev"]
@@ -26,14 +25,14 @@
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
-[ext_resource type="PackedScene" uid="uid://vmxdjfgt3hbs" path="res://S_PalmTrees.tscn" id="24_shbbx"]
-[ext_resource type="ArrayMesh" uid="uid://dbfc4e5tsoads" path="res://Models/OBJ/Ob_HangarOne.obj" id="29_385ev"]
-[ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
-[ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
 [ext_resource type="Texture2D" uid="uid://dt5gqbtwe438r" path="res://Textures/compass.png" id="22_qddxe"]
 [ext_resource type="PackedScene" uid="uid://cf5spt4i8kiek" path="res://UI/S_PauseMenu.tscn" id="22_qnd0o"]
 [ext_resource type="Texture2D" uid="uid://dsgyrqc6j022t" path="res://Textures/GraphIcon.png" id="22_shbbx"]
 [ext_resource type="Script" uid="uid://dlmdhe58ajr0h" path="res://Level/S_Compass.gd" id="23_qddxe"]
+[ext_resource type="PackedScene" uid="uid://vmxdjfgt3hbs" path="res://S_PalmTrees.tscn" id="24_shbbx"]
+[ext_resource type="ArrayMesh" uid="uid://dbfc4e5tsoads" path="res://Models/OBJ/Ob_HangarOne.obj" id="29_385ev"]
+[ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
+[ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -171,7 +170,6 @@ transform = Transform3D(0.92109805, 2.9784234e-15, -0.3893311, -3.5527135e-15, 1
 transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
 
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
-visible = false
 player_ref = NodePath("../Player")
 
 [node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
@@ -385,11 +383,16 @@ text = "RMB"
 label_settings = SubResource("LabelSettings_66n6t")
 
 [node name="Compass" type="TextureRect" parent="UserInterface/HUD" unique_id=485343133 node_paths=PackedStringArray("player")]
-layout_mode = 0
-offset_left = 1071.0
-offset_top = 568.0
-offset_right = 1167.0
-offset_bottom = 664.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -96.0
+grow_horizontal = 0
+grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(-48.5, -48.5)
 texture = ExtResource("22_qddxe")
@@ -410,6 +413,10 @@ grow_horizontal = 1
 grow_vertical = 1
 destination_label = NodePath("../HUD/TopRow/Destination")
 glyphs = NodePath("../HUD/TopRow/Glyphs")
+
+[node name="PauseMenu" parent="UserInterface" unique_id=1995330031 instance=ExtResource("22_qnd0o")]
+visible = false
+layout_mode = 1
 
 [node name="Palms" type="Node3D" parent="." unique_id=1203022778]
 transform = Transform3D(-1.8114142, 0, -2.4861846, 0, 3.076091, 0, 2.4861846, 0, -1.8114142, -56.400085, -6.24492, -2.7923508)
@@ -461,9 +468,3 @@ light_energy = 3.209
 spot_range = 77.56
 spot_attenuation = 0.0
 spot_angle = 55.13
-
-[connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/MusicSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_music_slider_drag_ended"]
-[connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/SfxSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_sfx_slider_drag_ended"]
-[node name="PauseMenu" parent="UserInterface" unique_id=1995330031 instance=ExtResource("22_qnd0o")]
-visible = false
-layout_mode = 1

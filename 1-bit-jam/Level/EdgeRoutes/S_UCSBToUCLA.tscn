@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b6sf0j464ci0t"]
 
 [ext_resource type="PackedScene" uid="uid://dyvqjrn8m67rp" path="res://Level/Platforms/S_PlatformSm.tscn" id="1_tm582"]
+[ext_resource type="PackedScene" uid="uid://cslr8aeq5olhb" path="res://Level/Platforms/S_FloppyPlatform.tscn" id="2_d1wn4"]
+[ext_resource type="Script" uid="uid://vkjvkauccqf0" path="res://Level/Platforms/Sc_floppy_platform.gd" id="3_8aktp"]
 
 [node name="UCSBToUCLA" type="Node3D" unique_id=1074993652]
 
@@ -27,3 +29,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.288685)
 
 [node name="Obstacle10" parent="." unique_id=1790767411 instance=ExtResource("1_tm582")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -330.55338)
+
+[node name="FloppyPlatform" parent="." unique_id=874146000 instance=ExtResource("2_d1wn4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.151642, -191.08002)
+script = ExtResource("3_8aktp")
