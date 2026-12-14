@@ -37,9 +37,11 @@ func deactivate():
 func _on_goal_trigger_body_entered(body):
 	if body is Player:
 		body.enter_location(self)
+		if active:
+			enemy.player_reached_node(self)
 		deactivate()
 		player_reached_goal.emit()
-		enemy.node_target = self
+		
 
 
 func _on_goal_trigger_body_exited(body: Node3D) -> void:

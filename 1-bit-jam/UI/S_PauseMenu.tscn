@@ -3,9 +3,7 @@
 [ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="1_k6dfi"]
 [ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="1_n5jld"]
 [ext_resource type="PackedScene" uid="uid://dxwnei8eixbu2" path="res://Level/S_VolumeControls.tscn" id="2_k6dfi"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
-font_size = 70
+[ext_resource type="LabelSettings" uid="uid://p7qrimybt5ng" path="res://UI/Ls_UI_Label_Settings.tres" id="3_w4yqd"]
 
 [node name="PauseMenu" type="Control" unique_id=1995330031]
 process_mode = 3
@@ -35,7 +33,7 @@ offset_left = 817.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "PAUSED"
-label_settings = SubResource("LabelSettings_vtrhv")
+label_settings = ExtResource("3_w4yqd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -53,7 +51,7 @@ Space: Jump
 Shift: Brake Boost
 Space near wall: Wall Jump
 Right Mouse Button: Show map"
-label_settings = SubResource("LabelSettings_vtrhv")
+label_settings = ExtResource("3_w4yqd")
 vertical_alignment = 1
 
 [node name="VolumeControls" parent="." unique_id=1762164130 instance=ExtResource("2_k6dfi")]

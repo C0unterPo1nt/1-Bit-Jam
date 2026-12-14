@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://lc6k88dpjqqa"]
+
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="1_3fyq8"]
+[ext_resource type="Script" uid="uid://buyk05eatxh78" path="res://UI/Sc_game_over.gd" id="2_ccd6t"]
+[ext_resource type="LabelSettings" uid="uid://p7qrimybt5ng" path="res://UI/Ls_UI_Label_Settings.tres" id="2_lohaj"]
+
+[node name="GameOver" type="Control" unique_id=480314278]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3fyq8")
+script = ExtResource("2_ccd6t")
+
+[node name="Panel" type="Panel" parent="." unique_id=1140093684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=968295689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 63.0
+offset_right = -44.0
+offset_bottom = -175.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You delivered ### bits of data!  Well done."
+label_settings = ExtResource("2_lohaj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="." unique_id=2068437697]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 438.0
+offset_right = 671.0
+offset_bottom = 529.0
+text = "Restart"
+
+[connection signal="button_up" from="RestartButton" to="." method="restart_game"]
