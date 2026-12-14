@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cf5spt4i8kiek"]
+
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="1_k6dfi"]
+[ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="1_n5jld"]
+[ext_resource type="PackedScene" uid="uid://dxwnei8eixbu2" path="res://Level/S_VolumeControls.tscn" id="2_k6dfi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
+font_size = 70
+
+[node name="PauseMenu" type="Control" unique_id=1995330031]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_k6dfi")
+script = ExtResource("1_n5jld")
+
+[node name="Panel" type="Panel" parent="." unique_id=578589556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1174726002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 817.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_vtrhv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=2013977465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WASD: Move
+Space: Jump
+Shift: Brake Boost
+Space near wall: Wall Jump
+Right Mouse Button: Show map"
+label_settings = SubResource("LabelSettings_vtrhv")
+vertical_alignment = 1
+
+[node name="VolumeControls" parent="." unique_id=1762164130 instance=ExtResource("2_k6dfi")]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 72.0
+offset_right = 450.00134
+offset_bottom = 202.00003

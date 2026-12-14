@@ -15,14 +15,13 @@
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://UI/Sc_DevTools.gd" id="6_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://s58rwrwfeeht" path="res://Level/S_UCLAToSRI.tscn" id="6_i0jae"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
-[ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="8_fiv7i"]
 [ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
-[ext_resource type="PackedScene" uid="uid://dxwnei8eixbu2" path="res://Level/S_VolumeControls.tscn" id="23_qnd0o"]
+[ext_resource type="PackedScene" uid="uid://cf5spt4i8kiek" path="res://UI/S_PauseMenu.tscn" id="22_qnd0o"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -55,9 +54,6 @@ font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_66n6t"]
 font_size = 74
-
-[sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
-font_size = 76
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
 process_mode = 1
@@ -341,49 +337,6 @@ layout_mode = 2
 text = "P"
 label_settings = SubResource("LabelSettings_66n6t")
 
-[node name="PauseMenu" type="Control" parent="UserInterface" unique_id=1423143235]
-process_mode = 3
+[node name="PauseMenu" parent="UserInterface" unique_id=1995330031 instance=ExtResource("22_qnd0o")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("8_fiv7i")
-
-[node name="Panel" type="Panel" parent="UserInterface/PauseMenu" unique_id=1310729015]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="UserInterface/PauseMenu" unique_id=1472670495]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "PAUSED"
-label_settings = SubResource("LabelSettings_vtrhv")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="UserInterface/PauseMenu" unique_id=1794975984]
-layout_mode = 1
-offset_left = 18.0
-offset_top = 303.0
-offset_right = 1292.0
-offset_bottom = 684.0
-text = "WASD: Move
-Space: Jump
-Shift: Brake Boost
-Space near wall: Wall Jump"
-label_settings = SubResource("LabelSettings_vtrhv")
-vertical_alignment = 1
-
-[node name="VolumeControls" parent="UserInterface/PauseMenu" unique_id=1762164130 instance=ExtResource("23_qnd0o")]
-layout_mode = 0
