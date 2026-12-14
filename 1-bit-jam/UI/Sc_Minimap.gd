@@ -1,6 +1,5 @@
 extends Control
 
-@onready var hud_glyph = $"Hud Glyph"
 @onready var map_labels = $"Map Labels"
 @export var destination_label: Control
 @export var glyphs: Control
