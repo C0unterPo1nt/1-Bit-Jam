@@ -14,6 +14,9 @@ func _ready() -> void:
 	start_game()
 
 func start_game():
+	var nodes = get_children()
+	for n in nodes:
+		n.deactivate()
 	active_node = starting_node
 	score = 0
 	score_label.text = "Score//" + str(score)
@@ -24,7 +27,8 @@ func pick_new():
 	var nodes = get_children()
 	if active_node:
 		previous_node_location = active_node.global_position
-		active_node.disconnect("player_reached_goal", _on_active_node_player_reached_goal)
+		if active_node.is_connected("player_reached_goal",_on_active_node_player_reached_goal):
+			active_node.disconnect("player_reached_goal", _on_active_node_player_reached_goal)
 		var idx = nodes.find(active_node)
 		if idx >= 0:
 			nodes.remove_at(idx)
