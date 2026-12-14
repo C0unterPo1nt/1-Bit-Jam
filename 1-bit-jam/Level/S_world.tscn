@@ -24,7 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
 
-
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
 fog_mode = 1
