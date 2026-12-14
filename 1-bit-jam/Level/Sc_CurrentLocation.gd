@@ -20,6 +20,6 @@ func _on_location_changed(location: DestinationNodeGoal):
 
 func _process(delta):
 	if Input.is_action_just_pressed("minimap"):
-		position.x += 150
+		position.x += 220
 	if Input.is_action_just_released("minimap"):
-		position.x -= 150
+		position.x -= 220

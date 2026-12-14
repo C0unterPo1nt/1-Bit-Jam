@@ -13,9 +13,9 @@ func _ready() -> void:
 func _process(delta):
 	if Input.is_action_just_pressed("minimap"):
 		visible = true
-		destination_label.position.x += 300
+		destination_label.position.x += 370
 		glyphs.visible = false
 	if Input.is_action_just_released("minimap"):
 		visible = false
-		destination_label.position.x -= 300
+		destination_label.position.x -= 370
 		glyphs.visible = true

@@ -21,8 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
+[ext_resource type="Texture2D" uid="uid://dt5gqbtwe438r" path="res://Textures/compass.png" id="22_qddxe"]
 [ext_resource type="PackedScene" uid="uid://cf5spt4i8kiek" path="res://UI/S_PauseMenu.tscn" id="22_qnd0o"]
 [ext_resource type="Texture2D" uid="uid://dsgyrqc6j022t" path="res://Textures/GraphIcon.png" id="22_shbbx"]
+[ext_resource type="Script" uid="uid://dlmdhe58ajr0h" path="res://Level/S_Compass.gd" id="23_qddxe"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -320,7 +322,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("5_0vbdt")
 theme_override_font_sizes/font_size = 50
-text = "Deliver to: #######"
+text = "Deliver to//#######"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -337,7 +339,7 @@ offset_right = 189.0
 offset_bottom = 68.0
 theme = ExtResource("5_0vbdt")
 theme_override_font_sizes/font_size = 50
-text = "Score: 0"
+text = "Score//0"
 
 [node name="PauseGlyph" type="HBoxContainer" parent="UserInterface/HUD/TopRow/Glyphs" unique_id=697901402]
 layout_mode = 0
@@ -372,6 +374,18 @@ stretch_mode = 4
 layout_mode = 2
 text = "RMB"
 label_settings = SubResource("LabelSettings_66n6t")
+
+[node name="Compass" type="TextureRect" parent="UserInterface/HUD" unique_id=485343133 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_left = 1071.0
+offset_top = 568.0
+offset_right = 1167.0
+offset_bottom = 664.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-48.5, -48.5)
+texture = ExtResource("22_qddxe")
+script = ExtResource("23_qddxe")
+player = NodePath("../../../Player")
 
 [node name="Minimap" parent="UserInterface" unique_id=1606864362 node_paths=PackedStringArray("destination_label", "glyphs") instance=ExtResource("3_d2dsd")]
 visible = false
