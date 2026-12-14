@@ -67,3 +67,15 @@ size = Vector3(20, 2, 75.855)
 [node name="DynamicPlatform8" parent="." unique_id=2077163545 instance=ExtResource("2_rhutg")]
 transform = Transform3D(-0.28755623, 0.95535225, -0.067923196, -0.9574631, -0.28496513, 0.045380235, 0.023998367, 0.07808332, 0.996658, 14.106425, 37.812542, -154.2154)
 size = Vector3(15.91, 2, 74.31)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1373352707]
+transform = Transform3D(1, 0, 0, 0, -0.6189364, -0.7854411, 0, 0.7854411, -0.6189364, 4.7683716e-07, 0, -292.0931)
+light_energy = 20.0
+spot_range = 141.901
+spot_attenuation = 0.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1498747327]
+transform = Transform3D(0.99974895, -0.0012873625, -0.022377703, -0.018373156, 0.52479184, -0.8510322, 0.012839224, 0.85122955, 0.52463675, -0.86580133, 0, -247.84787)
+light_energy = 20.0
+spot_range = 141.901
+spot_attenuation = 0.0
