@@ -26,7 +26,7 @@ func pick_new():
 	active_node = nodes.pick_random() as DestinationNodeGoal
 	active_node.activate()
 	active_node.player_reached_goal.connect(_on_active_node_player_reached_goal)
-	destination_label.text = "Deliver to: " + active_node.location_name
+	destination_label.text = "Deliver to//" + active_node.location_name
 	distance_to_location = (previous_node_location - active_node.global_position).length()
 	delivery_start_timestamp = Time.get_ticks_msec()
 
@@ -38,5 +38,5 @@ func _on_active_node_player_reached_goal():
 		time_bonus = 0
 	var distance_bonus = distance_to_location / 10
 	score += 100 + time_bonus + distance_bonus
-	score_label.text = "Score: " + str(score)
+	score_label.text = "Score//" + str(score)
 	pick_new()

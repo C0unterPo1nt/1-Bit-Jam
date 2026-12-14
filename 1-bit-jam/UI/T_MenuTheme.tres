@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://diyxkdb7vd6yg"]
 
 [ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://UI/F_1980v23P01.ttf" id="1_flj3c"]
+[ext_resource type="Texture2D" uid="uid://d4j67g4yby2o6" path="res://Textures/WhiteBar.png" id="1_qumum"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq7lk"]
 bg_color = Color(0, 0, 0, 0.78431374)
@@ -10,33 +11,13 @@ bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqypj"]
 
-[sub_resource type="DPITexture" id="DPITexture_qxp1k"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".75\"/></svg>
-"
-
 [sub_resource type="DPITexture" id="DPITexture_qumum"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".37\"/></svg>
 "
 
-[sub_resource type="DPITexture" id="DPITexture_xfxew"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\"/></svg>
-"
-
-[sub_resource type="DPITexture" id="DPITexture_v6p8g"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
-"
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhf3n"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.4)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 6
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_40joa"]
+color = Color(1, 1, 1, 1)
+thickness = 9
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0e8ay"]
 content_margin_left = 4.0
@@ -50,17 +31,9 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 corner_detail = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dldp"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.5, 0.5, 0.5, 0.6)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 6
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hjelu"]
+color = Color(1, 1, 1, 1)
+thickness = 9
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfxew"]
 bg_color = Color(0, 0, 0, 1)
@@ -75,12 +48,12 @@ Button/styles/normal = SubResource("StyleBoxEmpty_mqypj")
 HSlider/constants/center_grabber = 0
 HSlider/constants/grabber_offset = 0
 HSlider/constants/tick_offset = 0
-HSlider/icons/grabber = SubResource("DPITexture_qxp1k")
+HSlider/icons/grabber = ExtResource("1_qumum")
 HSlider/icons/grabber_disabled = SubResource("DPITexture_qumum")
-HSlider/icons/grabber_highlight = SubResource("DPITexture_xfxew")
-HSlider/icons/tick = SubResource("DPITexture_v6p8g")
-HSlider/styles/grabber_area = SubResource("StyleBoxFlat_vhf3n")
+HSlider/icons/grabber_highlight = ExtResource("1_qumum")
+HSlider/icons/tick = ExtResource("1_qumum")
+HSlider/styles/grabber_area = SubResource("StyleBoxLine_40joa")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_0e8ay")
-HSlider/styles/slider = SubResource("StyleBoxFlat_6dldp")
+HSlider/styles/slider = SubResource("StyleBoxLine_hjelu")
 Panel/styles/panel = SubResource("StyleBoxFlat_wq7lk")
 TabContainer/styles/panel = SubResource("StyleBoxFlat_xfxew")
