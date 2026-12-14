@@ -26,7 +26,7 @@ func _physics_process(delta):
 			target_direction = (node_target.global_position + Vector3(0,10,0) - global_position).normalized()
 		else:
 			target_direction = (target.global_position - global_position).normalized()
-		linear_velocity = (target_direction * (1000+(aggression*100))*delta)
+		linear_velocity = (target_direction * (1000+(aggression*300))*delta)
 		look_at(target_direction+global_position)
 		
 func reset_enemy():
