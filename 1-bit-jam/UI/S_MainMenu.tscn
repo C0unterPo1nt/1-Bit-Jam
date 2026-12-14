@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b2v71rd33aj1s"]
+
+[ext_resource type="Script" uid="uid://5bg2cuqva6f3" path="res://UI/Sc_MainMenu.gd" id="1_y5ty4"]
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="2_sxt2d"]
+[ext_resource type="LabelSettings" uid="uid://cuojshhk8n8wf" path="res://UI/Ls_TitleLabelSettings.tres" id="3_lsroc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wq7lk"]
+font_size = 43
+
+[node name="SMainMenu" type="Control" unique_id=543922352]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_sxt2d")
+script = ExtResource("1_y5ty4")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1935415370]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+current_tab = 0
+tabs_visible = false
+
+[node name="Home" type="Control" parent="TabContainer" unique_id=218522654]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ButtonContainer" type="VBoxContainer" parent="TabContainer/Home" unique_id=542646832]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 905.0
+offset_top = 518.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 1
+
+[node name="StartGameButton" type="Button" parent="TabContainer/Home/ButtonContainer" unique_id=812540266]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "start"
+
+[node name="CreditsButton" type="Button" parent="TabContainer/Home/ButtonContainer" unique_id=486401212]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Credits"
+
+[node name="Title" type="VBoxContainer" parent="TabContainer/Home" unique_id=1666078546]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 38.0
+offset_right = 894.0
+offset_bottom = 550.0
+
+[node name="Transmission" type="Label" parent="TabContainer/Home/Title" unique_id=1043856899]
+layout_mode = 2
+text = "Transmission//"
+label_settings = ExtResource("3_lsroc")
+
+[node name="Control" type="Label" parent="TabContainer/Home/Title" unique_id=1128322873]
+layout_mode = 2
+text = "//Control"
+label_settings = ExtResource("3_lsroc")
+horizontal_alignment = 2
+
+[node name="Credits" type="Control" parent="TabContainer" unique_id=1570468527]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="TabContainer/Credits" unique_id=582787741]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.24700001
+offset_bottom = -3.0559998
+grow_horizontal = 2
+grow_vertical = 2
+text = "Credits"
+label_settings = ExtResource("3_lsroc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditHeading" type="Label" parent="TabContainer/Credits" unique_id=173298098]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "A game by:
+
+Calamador
+
+Dax-D20
+
+hexcode
+
+Phoenix
+
+ST4RM41D"
+label_settings = SubResource("LabelSettings_wq7lk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="Control" parent="TabContainer/Credits" unique_id=2086796672]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 905.0
+offset_top = 518.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="TabContainer/Credits/ButtonContainer" unique_id=129331252]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"

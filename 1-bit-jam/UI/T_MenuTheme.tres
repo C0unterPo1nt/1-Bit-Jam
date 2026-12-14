@@ -2,6 +2,14 @@
 
 [ext_resource type="FontFile" uid="uid://bw752h2rnuidl" path="res://UI/F_1980v23P01.ttf" id="1_flj3c"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq7lk"]
+bg_color = Color(0, 0, 0, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtrhv"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqypj"]
+
 [sub_resource type="DPITexture" id="DPITexture_qxp1k"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".75\"/></svg>
 "
@@ -54,11 +62,16 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 corner_detail = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq7lk"]
-bg_color = Color(0, 0, 0, 0.83137256)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfxew"]
+bg_color = Color(0, 0, 0, 1)
 
 [resource]
 default_font = ExtResource("1_flj3c")
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 32
+Button/styles/focus = SubResource("StyleBoxFlat_wq7lk")
+Button/styles/hover = SubResource("StyleBoxFlat_vtrhv")
+Button/styles/normal = SubResource("StyleBoxEmpty_mqypj")
 HSlider/constants/center_grabber = 0
 HSlider/constants/grabber_offset = 0
 HSlider/constants/tick_offset = 0
@@ -70,3 +83,4 @@ HSlider/styles/grabber_area = SubResource("StyleBoxFlat_vhf3n")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_0e8ay")
 HSlider/styles/slider = SubResource("StyleBoxFlat_6dldp")
 Panel/styles/panel = SubResource("StyleBoxFlat_wq7lk")
+TabContainer/styles/panel = SubResource("StyleBoxFlat_xfxew")
