@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cc48xejvjletc"]
+
+[ext_resource type="Texture2D" uid="uid://cap674bgs110e" path="res://Textures/towerstexture.png" id="1_m1vq3"]
+
+[resource]
+albedo_texture = ExtResource("1_m1vq3")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.62, 0.62, 0.62)
+texture_filter = 0
