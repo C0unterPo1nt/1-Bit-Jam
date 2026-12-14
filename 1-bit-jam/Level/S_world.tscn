@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://dlmdhe58ajr0h" path="res://Level/S_Compass.gd" id="23_qddxe"]
 [ext_resource type="PackedScene" uid="uid://vmxdjfgt3hbs" path="res://S_PalmTrees.tscn" id="24_shbbx"]
 [ext_resource type="PackedScene" uid="uid://lc6k88dpjqqa" path="res://UI/S_GameOver.tscn" id="26_iogdx"]
+[ext_resource type="PackedScene" uid="uid://dmghgygsl5mc6" path="res://UI/S_InfoMenu.tscn" id="26_b4evq"]
 [ext_resource type="ArrayMesh" uid="uid://dbfc4e5tsoads" path="res://Models/OBJ/Ob_HangarOne.obj" id="29_385ev"]
 [ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
@@ -62,6 +63,9 @@ font_size = 27
 
 [sub_resource type="LabelSettings" id="LabelSettings_mqypj"]
 font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_b4evq"]
+font_size = 31
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqypj"]
 
@@ -122,32 +126,39 @@ score_label = NodePath("../UserInterface/HUD/TopRow/Glyphs/ScoreLabel")
 
 [node name="DestinationNodeGoalUCSB" parent="DestinationNodeManager" unique_id=1496869575 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 location_name = "UCSB"
+info_blurb = "The researchers in Glen Culler's lab at UCSB provided a great midpoint between UCLA and SRI for testing and relaying information."
+
 enemy = NodePath("../../Enemy")
 
 [node name="DestinationNodeGoalAmes" parent="DestinationNodeManager" unique_id=147043145 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 707.972, 0, -1276.945)
-location_name = "Ames"
+location_name = "NASA Ames"
 enemy = NodePath("../../Enemy")
+info_blurb = "Started in the 1930's to research aerodynamics, this NASA research center quickly expanded it's computer divison - still running the agency's supercomputers and simulations."
 
 [node name="DestinationNodeGoalSRI" parent="DestinationNodeManager" unique_id=1885163551 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.361, 0, -1482.117)
 location_name = "SRI"
 enemy = NodePath("../../Enemy")
+info_blurb = "The research division split off from Stanford University, this company funds small teams working on cutting-edge technology. Doug Engelbart was already involved in earlier ARPA projects for networked computers."
 
 [node name="DestinationNodeGoalStanford" parent="DestinationNodeManager" unique_id=526711360 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.07, 0, -689.396)
 location_name = "Stanford"
 enemy = NodePath("../../Enemy")
+info_blurb = "Part of the drive for ARPANET was the desire to create a robust network that could survive a nuclear war. Also note, the Univeristy of Utah was also connected to Stanford (not in this game)."
 
 [node name="DestinationNodeGoalUCLA" parent="DestinationNodeManager" unique_id=1103689807 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.112, 0, -83.429)
 location_name = "UCLA"
 enemy = NodePath("../../Enemy")
+info_blurb = "Leonard Kleinrock was working at his Network Measurement Center at UCLA - these researchers had the best idea of the capabilities the phone lines they were using had."
 
 [node name="DestinationNodeGoalRAND" parent="DestinationNodeManager" unique_id=1275991093 node_paths=PackedStringArray("enemy") instance=ExtResource("11_d2dsd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 626.15, 0, 733.988)
 location_name = "RAND"
 enemy = NodePath("../../Enemy")
+info_blurb = "Paul Baran, a researcher at RAND Corperation, was interested in redundancy and error correction, and his ideas for packet switching were quickly integrated into the design of ARPANET."
 
 [node name="Platforms" type="Node3D" parent="." unique_id=1789945423]
 
@@ -269,6 +280,21 @@ grow_vertical = 2
 text = "Current Location"
 label_settings = SubResource("LabelSettings_mqypj")
 horizontal_alignment = 1
+
+[node name="PressEForInfo" type="Label" parent="UserInterface/HUD/CurrentLocation/Container" unique_id=245204762]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -13.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press E for info."
+label_settings = SubResource("LabelSettings_b4evq")
 
 [node name="Spacer2" type="Panel" parent="UserInterface/HUD/CurrentLocation" unique_id=961261993]
 layout_mode = 2
@@ -429,6 +455,11 @@ layout_mode = 1
 enemy = NodePath("../../Enemy")
 destination_node_manager = NodePath("../../DestinationNodeManager")
 world = NodePath("../..")
+
+[node name="InfoMenu" parent="UserInterface" unique_id=474575517 node_paths=PackedStringArray("player") instance=ExtResource("26_b4evq")]
+visible = false
+layout_mode = 1
+player = NodePath("../../Player")
 
 [node name="Palms" type="Node3D" parent="." unique_id=1203022778]
 transform = Transform3D(-1.8114142, 0, -2.4861846, 0, 3.076091, 0, 2.4861846, 0, -1.8114142, -56.400085, -6.24492, -2.7923508)
