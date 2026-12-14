@@ -12,6 +12,7 @@ signal start_game_pressed
 
 
 func _ready() -> void:
+	tab_container.current_tab = 3
 	start_game_button.pressed.connect(start_game)
 	credits_button.pressed.connect(switch_to_credits)
 	settings_button.pressed.connect(switch_to_settings)
