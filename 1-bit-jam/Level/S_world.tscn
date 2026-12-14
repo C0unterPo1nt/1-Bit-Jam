@@ -446,6 +446,24 @@ texture = ExtResource("22_qddxe")
 script = ExtResource("23_qddxe")
 player = NodePath("../../../Player")
 
+[node name="Label" type="Label" parent="UserInterface/HUD/Compass" unique_id=801151928]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = 40.0
+offset_right = 17.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Minimap" parent="UserInterface" unique_id=1606864362 node_paths=PackedStringArray("destination_label", "glyphs") instance=ExtResource("3_d2dsd")]
 visible = false
 layout_mode = 0
