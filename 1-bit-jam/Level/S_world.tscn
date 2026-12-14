@@ -32,6 +32,8 @@
 [ext_resource type="PackedScene" uid="uid://vmxdjfgt3hbs" path="res://S_PalmTrees.tscn" id="24_shbbx"]
 [ext_resource type="PackedScene" uid="uid://dmghgygsl5mc6" path="res://UI/S_InfoMenu.tscn" id="26_b4evq"]
 [ext_resource type="PackedScene" uid="uid://lc6k88dpjqqa" path="res://UI/S_GameOver.tscn" id="26_iogdx"]
+[ext_resource type="Script" uid="uid://crpil4u1p26hk" path="res://Level/Sc_IntroSquence.gd" id="27_4vw3s"]
+[ext_resource type="Shader" uid="uid://b1gn57lbiubmd" path="res://Materials/Postprocessing/Sh_glitch.gdshader" id="28_cjqkq"]
 [ext_resource type="ArrayMesh" uid="uid://dbfc4e5tsoads" path="res://Models/OBJ/Ob_HangarOne.obj" id="29_385ev"]
 [ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
@@ -84,8 +86,21 @@ shader_parameter/modelOpacity = 0.0
 shader_parameter/filtered = false
 
 [node name="Node3D" type="Node3D" unique_id=199565582]
+[sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
+font_size = 203
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prvat"]
+shader = ExtResource("28_cjqkq")
+shader_parameter/shake_power = 0.01
+shader_parameter/shake_rate = 0.2000000095
+shader_parameter/shake_speed = 6.0
+shader_parameter/shake_block_size = 20.0
+shader_parameter/shake_color_rate = 0.0
+
+[node name="Node3D" type="Node3D" unique_id=199565582 node_paths=PackedStringArray("player")]
 process_mode = 1
 script = ExtResource("1_3mb13")
+player = NodePath("Player")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=77326464]
 environment = SubResource("Environment_wq7lk")
@@ -96,7 +111,8 @@ light_angular_distance = 18.75
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=1207697515 instance=ExtResource("5_how7q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2320557, 0)
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9187775, 0)
 
 [node name="DestinationMarkers" type="Node3D" parent="." unique_id=2040442119]
 transform = Transform3D(1.5230317, 0, 0, 0, 1, 0, 0, 0, 1.5230317, 0, 0, 0)
@@ -220,6 +236,7 @@ grow_vertical = 2
 theme = ExtResource("5_0vbdt")
 
 [node name="HUD" type="Control" parent="UserInterface" unique_id=825591273]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -441,6 +458,24 @@ texture = ExtResource("22_qddxe")
 script = ExtResource("23_qddxe")
 player = NodePath("../../../Player")
 
+[node name="Label" type="Label" parent="UserInterface/HUD/Compass" unique_id=801151928]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = 40.0
+offset_right = 17.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Minimap" parent="UserInterface" unique_id=1606864362 node_paths=PackedStringArray("destination_label", "glyphs") instance=ExtResource("3_d2dsd")]
 visible = false
 layout_mode = 0
@@ -460,11 +495,62 @@ glyphs = NodePath("../HUD/TopRow/Glyphs")
 visible = false
 layout_mode = 1
 
-[node name="GameOver" parent="UserInterface" unique_id=480314278 node_paths=PackedStringArray("enemy", "destination_node_manager", "world") instance=ExtResource("26_iogdx")]
+[node name="GameOver" parent="UserInterface" unique_id=480314278 node_paths=PackedStringArray("enemy", "destination_node_manager", "world", "intro_sequence", "player", "hud") instance=ExtResource("26_iogdx")]
 layout_mode = 1
 enemy = NodePath("../../Enemy")
 destination_node_manager = NodePath("../../DestinationNodeManager")
 world = NodePath("../..")
+intro_sequence = NodePath("../IntroSequence")
+player = NodePath("../../Player")
+hud = NodePath("../HUD")
+
+[node name="IntroSequence" type="Control" parent="UserInterface" unique_id=1403484029]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("27_4vw3s")
+
+[node name="TransmissionLabel" type="Label" parent="UserInterface/IntroSequence" unique_id=451751403]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TRANSMISSION"
+label_settings = SubResource("LabelSettings_vtrhv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlLabel" type="Label" parent="UserInterface/IntroSequence" unique_id=492174093]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONTROL"
+label_settings = SubResource("LabelSettings_vtrhv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="UserInterface/IntroSequence" unique_id=854773045]
+wait_time = 1.2
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/IntroSequence" unique_id=1957948144]
+material = SubResource("ShaderMaterial_prvat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_s7uon")
 
 [node name="InfoMenu" parent="UserInterface" unique_id=474575517 node_paths=PackedStringArray("player") instance=ExtResource("26_b4evq")]
 visible = false
@@ -532,3 +618,4 @@ transform = Transform3D(0.017251119, -0.11518954, -0.70703757, 0.22226852, 0.673
 transform = Transform3D(38.38293, 0, -47.230183, 0, 60.86, 0, 47.230183, 0, 38.38293, 170.92609, 0, -1259.7744)
 mesh = ExtResource("36_cjqkq")
 surface_material_override/1 = SubResource("ShaderMaterial_hk8ul")
+[connection signal="done" from="UserInterface/IntroSequence" to="." method="_on_transmission_control_done"]
