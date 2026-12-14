@@ -38,6 +38,7 @@
 [ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
 [ext_resource type="PackedScene" uid="uid://l0qh3yx4vw1g" path="res://S_ServerArch.tscn" id="34_iogdx"]
+[ext_resource type="PackedScene" uid="uid://2y8u0jds223x" path="res://S_LilGuy.tscn" id="39_p4y8x"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -601,5 +602,8 @@ transform = Transform3D(-0.19997545, 0.14829853, -0.6719269, 0.10305965, 0.69828
 
 [node name="ServerArch2" parent="." unique_id=404696754 instance=ExtResource("34_iogdx")]
 transform = Transform3D(0.017251119, -0.11518954, -0.70703757, 0.22226852, 0.67319864, -0.104253344, 0.6810047, -0.21680266, 0.051937163, 411.3386, -56.874424, -230.65295)
+
+[node name="Lilguy" parent="." unique_id=1684400307 instance=ExtResource("39_p4y8x")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 250.867, 9.467003, 82.21941)
 
 [connection signal="done" from="UserInterface/IntroSequence" to="." method="_on_transmission_control_done"]

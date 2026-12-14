@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2y8u0jds223x"]
 
-[ext_resource type="Script" uid="uid://cdcoocquqi3bq" path="res://Sc_enemy.gd" id="1_iy5tc"]
+[ext_resource type="Script" uid="uid://bm2iu36ov5ny1" path="res://Sc_lil_guy.gd" id="1_iy5tc"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_pjihq"]
 radius = 2.0
@@ -24,7 +24,7 @@ albedo_color = Color(0, 0, 0, 1)
 radius = 2.0
 height = 11.75
 
-[node name="Enemy" type="RigidBody3D" unique_id=556663533]
+[node name="Lilguy" type="RigidBody3D" unique_id=556663533]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 gravity_scale = 0.0
 script = ExtResource("1_iy5tc")
