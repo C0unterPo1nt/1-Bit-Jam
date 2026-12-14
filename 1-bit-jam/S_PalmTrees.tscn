@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://vmxdjfgt3hbs"]
+
+[ext_resource type="ArrayMesh" uid="uid://2u7jwqnj2yec" path="res://Models/OBJ/Ob_PalmSingleBend.obj" id="1_asp5e"]
+[ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="2_80b51"]
+[ext_resource type="ArrayMesh" uid="uid://c8beas7wtyxl1" path="res://Models/OBJ/Ob_PalmSingleStraight.obj" id="2_to6pq"]
+[ext_resource type="Material" uid="uid://4h0d8ci8c8el" path="res://Materials/Surface/M_Grey50.tres" id="3_xvjba"]
+
+[node name="PalmTrees" type="Node3D" unique_id=1076727499]
+
+[node name="ObPalmSingleBend" type="MeshInstance3D" parent="." unique_id=212991253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19031274, 0, 1.4485177)
+mesh = ExtResource("1_asp5e")
+surface_material_override/0 = ExtResource("2_80b51")
+surface_material_override/1 = ExtResource("3_xvjba")
+
+[node name="ObPalmSingleBend2" type="MeshInstance3D" parent="." unique_id=254802022]
+transform = Transform3D(-0.3697689, 0, 1.072459, 0, 1.1344149, 0, -1.072459, 0, -0.3697689, 2.2396584, 0, -0.07687402)
+mesh = ExtResource("1_asp5e")
+surface_material_override/0 = ExtResource("2_80b51")
+surface_material_override/1 = ExtResource("3_xvjba")
+
+[node name="ObPalmSingleStraight" type="MeshInstance3D" parent="." unique_id=1643167301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7650985, 0, 0.56102514)
+mesh = ExtResource("2_to6pq")
+surface_material_override/0 = ExtResource("2_80b51")
+surface_material_override/1 = ExtResource("3_xvjba")
+
+[node name="ObPalmSingleStraight2" type="MeshInstance3D" parent="." unique_id=175461058]
+transform = Transform3D(0.38118863, 0, -0.42411762, 0, 0.7774319, 0, 0.42411762, 0, 0.38118863, -1.3711812, -2.0426428e-06, 0.5066755)
+mesh = ExtResource("2_to6pq")
+surface_material_override/0 = ExtResource("2_80b51")
+surface_material_override/1 = ExtResource("3_xvjba")
+
+[node name="ObPalmSingleStraight3" type="MeshInstance3D" parent="." unique_id=1587478654]
+transform = Transform3D(0.38850802, 0, 0.89746404, 0, 1.1418663, 0, -0.89746404, 0, 0.38850802, 2.9066753, 0, -1.2956748)
+mesh = ExtResource("2_to6pq")
+surface_material_override/0 = ExtResource("2_80b51")
+surface_material_override/1 = ExtResource("3_xvjba")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=538120644]
+transform = Transform3D(1, 0, 0, 0, -0.4157386, -0.9094842, 0, 0.9094842, -0.4157386, 0.067843914, -1.9349718, -6.2115083)
+light_energy = 100.0
+spot_range = 17.581
+spot_angle = 29.3
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=139066976]
+transform = Transform3D(0.089577205, 0.905828, -0.4140673, 0, -0.41573864, -0.9094842, -0.9959799, 0.08146905, -0.037240703, -9.144326, -1.9349718, -0.8534169)
+light_energy = 100.0
+spot_range = 17.581
+spot_angle = 29.3

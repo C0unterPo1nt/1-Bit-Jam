@@ -14,15 +14,23 @@
 [ext_resource type="PackedScene" uid="uid://hmsddxuugvqr" path="res://S_player.tscn" id="5_how7q"]
 [ext_resource type="Script" uid="uid://bu0fy7a2t10th" path="res://UI/Sc_DevTools.gd" id="6_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://s58rwrwfeeht" path="res://Level/S_UCLAToSRI.tscn" id="6_i0jae"]
+[ext_resource type="ArrayMesh" uid="uid://q1kn6crb37rh" path="res://Models/OBJ/Ob_Gothic.obj" id="6_w1cna"]
 [ext_resource type="Texture2D" uid="uid://coi0ec8pv8t4c" path="res://Textures/ArpanetMap.png" id="7_alyy1"]
+[ext_resource type="Material" uid="uid://d01qpkoyi4cjt" path="res://Materials/Surface/M_Black.tres" id="7_u2kli"]
 [ext_resource type="Script" uid="uid://b6l0xqfteibw1" path="res://Level/pause_menu.gd" id="8_fiv7i"]
+[ext_resource type="Material" uid="uid://4h0d8ci8c8el" path="res://Materials/Surface/M_Grey50.tres" id="8_fra5v"]
 [ext_resource type="Texture2D" uid="uid://22fvpapku330" path="res://Textures/pause.png" id="8_s7uon"]
+[ext_resource type="Material" uid="uid://c0d28yb6v0wpl" path="res://Materials/Surface/M_White.tres" id="9_385ev"]
 [ext_resource type="PackedScene" uid="uid://jmx4hcsnjn3o" path="res://Level/EdgeRoutes/S_AmesToSRI.tscn" id="10_4b8io"]
 [ext_resource type="Script" uid="uid://dqnkygfxlyb0x" path="res://UI/Sc_VolumeControls.gd" id="10_qnd0o"]
 [ext_resource type="PackedScene" uid="uid://chqkbdd3qb60g" path="res://Level/S_DestinationNodeGoal.tscn" id="11_d2dsd"]
 [ext_resource type="PackedScene" uid="uid://c7rmjpu860uy2" path="res://S_Tornado.tscn" id="18_fiv7i"]
 [ext_resource type="PackedScene" uid="uid://c6mkvmu8sy16r" path="res://S_Enemy.tscn" id="21_ukdkk"]
 [ext_resource type="Material" uid="uid://c2pquu6rjhh6f" path="res://Materials/Surface/M_NoiseWater.tres" id="22_ipkax"]
+[ext_resource type="PackedScene" uid="uid://vmxdjfgt3hbs" path="res://S_PalmTrees.tscn" id="24_shbbx"]
+[ext_resource type="ArrayMesh" uid="uid://dbfc4e5tsoads" path="res://Models/OBJ/Ob_HangarOne.obj" id="29_385ev"]
+[ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
+[ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -427,6 +435,57 @@ horizontal_alignment = 1
 
 [node name="SfxSlider" type="HSlider" parent="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox" unique_id=780514183]
 layout_mode = 2
+
+[node name="Palms" type="Node3D" parent="." unique_id=1203022778]
+transform = Transform3D(-1.8114142, 0, -2.4861846, 0, 3.076091, 0, 2.4861846, 0, -1.8114142, -56.400085, -6.24492, -2.7923508)
+
+[node name="PalmTrees" parent="Palms" unique_id=1076727499 instance=ExtResource("24_shbbx")]
+transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 0, 0, 0)
+
+[node name="PalmTrees2" parent="Palms" unique_id=1042282438 instance=ExtResource("24_shbbx")]
+transform = Transform3D(0.19579041, 0, 1.9134712, 0, 1.923462, 0, -1.9134712, 0, 0.19579041, 9.143707, -6.24492, -24.14315)
+
+[node name="PalmTrees3" parent="Palms" unique_id=483823025 instance=ExtResource("24_shbbx")]
+transform = Transform3D(2.1941075, 0, -0.77538687, 0, 2.3270867, 0, 0.77538687, 0, 2.1941075, -30.400084, -6.24492, 12.2797)
+
+[node name="UCLA" type="Node3D" parent="." unique_id=1705288433]
+transform = Transform3D(-2.968395, 0, -0.1927151, 0, 2.9746442, 0, 0.1927151, 0, -2.968395, 542.7793, -3.1135674, -91.58247)
+
+[node name="ObGothic" type="MeshInstance3D" parent="UCLA" unique_id=1948809300]
+mesh = ExtResource("6_w1cna")
+surface_material_override/0 = ExtResource("7_u2kli")
+surface_material_override/1 = ExtResource("8_fra5v")
+surface_material_override/2 = ExtResource("9_385ev")
+surface_material_override/3 = ExtResource("9_385ev")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="UCLA" unique_id=1379100387]
+transform = Transform3D(0.5579794, 0.2999434, 0.7737525, 0.052832715, 0.9176639, -0.39382973, -0.8281713, 0.2606283, 0.49619067, 6.9224243, 1.2489071, 20.275574)
+light_energy = 100.0
+spot_range = 93.403
+spot_angle = 53.04
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="UCLA" unique_id=288245427]
+transform = Transform3D(-0.06257832, 0.13329937, 0.3022063, 0.017761022, 0.30849537, -0.1323956, -0.32982102, -0.00867884, -0.064468466, 9.154373, 1.2489072, -14.103298)
+light_energy = 100.0
+spot_range = 93.403
+spot_angle = 53.04
+
+[node name="HangarOne" type="Node3D" parent="." unique_id=573693578]
+transform = Transform3D(0.6646079, 0, 0.74719226, 0, 1, 0, -0.74719226, 0, 0.6646079, 723.72754, -9.323471, -1365.4861)
+
+[node name="ObHangarOne" type="MeshInstance3D" parent="HangarOne" unique_id=1367911573]
+transform = Transform3D(3.232282, 0, 0, 0, 3.232282, 0, 0, 0, 3.232282, 0, 0, 0)
+mesh = ExtResource("29_385ev")
+surface_material_override/0 = ExtResource("30_1yj2t")
+surface_material_override/1 = ExtResource("31_nxmur")
+surface_material_override/2 = ExtResource("8_fra5v")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="HangarOne" unique_id=1342532826]
+transform = Transform3D(-0.5893515, -0.3157664, -0.74361044, 0.16072366, 0.8562231, -0.49096838, 0.79172784, -0.4088688, -0.4538653, -64.67493, 0, -73.32352)
+light_energy = 3.209
+spot_range = 77.56
+spot_attenuation = 0.0
+spot_angle = 55.13
 
 [connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/MusicSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_music_slider_drag_ended"]
 [connection signal="drag_ended" from="UserInterface/PauseMenu/VolumeControls/VolumeSliderVBox/SfxSlider" to="UserInterface/PauseMenu/VolumeControls" method="_on_sfx_slider_drag_ended"]
