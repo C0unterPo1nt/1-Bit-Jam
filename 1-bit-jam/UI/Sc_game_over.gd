@@ -6,6 +6,7 @@ extends Control
 @export var world: World
 @export var intro_sequence: Control
 @export var player: Player
+@export var hud: Control
 
 
 func display_gameover(score):
@@ -36,7 +37,9 @@ func restart_game():
 		0,
 		!AudioServer.is_bus_effect_enabled(bus_index, 0),
 	)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	player.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.hide()
 	intro_sequence.start()
 
 	print("Insert more restart code here")
