@@ -16,3 +16,10 @@ func _on_location_left():
 func _on_location_changed(location: DestinationNodeGoal):
 	show()
 	$Container/CurrentLocationNameLabel.text = location.location_name
+
+
+func _process(delta):
+	if Input.is_action_just_pressed("minimap"):
+		position.x += 220
+	if Input.is_action_just_released("minimap"):
+		position.x -= 220
