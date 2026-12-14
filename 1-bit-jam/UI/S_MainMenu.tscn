@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="2_sxt2d"]
 [ext_resource type="LabelSettings" uid="uid://cuojshhk8n8wf" path="res://UI/Ls_TitleLabelSettings.tres" id="3_lsroc"]
 [ext_resource type="PackedScene" uid="uid://dxwnei8eixbu2" path="res://Level/S_VolumeControls.tscn" id="4_sxt2d"]
+[ext_resource type="PackedScene" uid="uid://cb1c713ktwem6" path="res://UI/S_PreGameScene.tscn" id="5_amnm6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wq7lk"]
 font_size = 43
@@ -22,10 +23,11 @@ script = ExtResource("1_y5ty4")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-current_tab = 0
+current_tab = 3
 tabs_visible = false
 
 [node name="Home" type="Control" parent="TabContainer" unique_id=218522654]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -183,3 +185,7 @@ offset_bottom = 13.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back"
+
+[node name="PreGameScreen" parent="TabContainer" unique_id=246232617 instance=ExtResource("5_amnm6")]
+layout_mode = 2
+metadata/_tab_index = 3

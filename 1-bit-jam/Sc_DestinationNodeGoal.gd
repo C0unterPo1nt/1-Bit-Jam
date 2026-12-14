@@ -5,6 +5,7 @@ signal player_reached_goal()
 
 @export var location_name: String
 @export var enemy: Enemy
+@export var info_blurb: String
 
 var active := false
 var packet_rotation_speed := 0.7

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdcoocquqi3bq" path="res://Sc_enemy.gd" id="1_f17l1"]
 [ext_resource type="PackedScene" uid="uid://dk5833jjpbdc3" path="res://Models/OBJ/Worm-animated.glb" id="2_i72la"]
 [ext_resource type="Script" uid="uid://i44ruwm8a373" path="res://Models/OBJ/worm_animated.gd" id="3_0hitj"]
+[ext_resource type="AudioStream" uid="uid://6kww0heb64r3" path="res://Sounds/Effects/worm_loop.mp3" id="4_mj37r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pjihq"]
 radius = 4.038574
@@ -21,6 +22,15 @@ script = ExtResource("3_0hitj")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=126158631]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.1368684e-13, 9.338668e-07, -21.36438)
 shape = SubResource("CapsuleShape3D_pjihq")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=631570716]
+stream = ExtResource("4_mj37r")
+volume_db = 5.0
+unit_size = 70.0
+max_db = 5.0
+autoplay = true
+max_distance = 300.0
+bus = &"SFX"
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
