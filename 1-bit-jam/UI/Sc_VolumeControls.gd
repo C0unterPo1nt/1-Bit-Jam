@@ -22,6 +22,7 @@ func _on_music_slider_drag_ended(value_changed: bool) -> void:
 			AudioServer.get_bus_index("Music"),
 			linear_to_db($VolumeSliderVBox/MusicSlider.value),
 		)
+		#print(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")))
 
 
 func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
@@ -30,3 +31,4 @@ func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
 			AudioServer.get_bus_index("SFX"),
 			linear_to_db($VolumeSliderVBox/SfxSlider.value),
 		)
+		#print(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")))

@@ -172,7 +172,6 @@ transform = Transform3D(0.92109805, 2.9784234e-15, -0.3893311, -3.5527135e-15, 1
 transform = Transform3D(0.9705406, 0, -0.24093774, 0, 1, 0, 0.24093774, 0, 0.9705406, 0, 0, 0)
 
 [node name="PostProcessingNode" parent="." unique_id=1425048136 node_paths=PackedStringArray("player_ref") instance=ExtResource("4_vlon2")]
-visible = false
 player_ref = NodePath("../Player")
 
 [node name="Tornado" parent="." unique_id=1776010229 instance=ExtResource("18_fiv7i")]
@@ -388,11 +387,16 @@ text = "RMB"
 label_settings = SubResource("LabelSettings_66n6t")
 
 [node name="Compass" type="TextureRect" parent="UserInterface/HUD" unique_id=485343133 node_paths=PackedStringArray("player")]
-layout_mode = 0
-offset_left = 1071.0
-offset_top = 568.0
-offset_right = 1167.0
-offset_bottom = 664.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -96.0
+grow_horizontal = 0
+grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(-48.5, -48.5)
 texture = ExtResource("22_qddxe")

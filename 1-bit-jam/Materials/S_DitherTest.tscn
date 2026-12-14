@@ -116,5 +116,4 @@ light_energy = 3.059
 environment = SubResource("Environment_fwn08")
 
 [node name="PostProcessingNode" parent="." unique_id=759663399 node_paths=PackedStringArray("camera_ref") instance=ExtResource("6_642ic")]
-visible = false
 camera_ref = NodePath("../Camera3D")

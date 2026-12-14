@@ -9,7 +9,6 @@ signal player_reached_goal()
 var active := false
 var packet_rotation_speed := 0.7
 
-
 @onready var goal_trigger = $GoalTrigger
 
 

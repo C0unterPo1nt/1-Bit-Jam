@@ -12,6 +12,9 @@ uniform sampler2D noise_texture : source_color, filter_nearest, repeat_enable;
 // god i meant to use acerola dithering but that only works in 2D
 // https://github.com/GarrettGunnell/AcerolaFX/blob/main/Shaders/AcerolaFX_Dither.fx
 
+uniform vec3 color_dark = vec3(0.0,0.0,0.0);
+uniform vec3 color_light = vec3(1.0,1.0,1.0);
+
 uniform bool bayer_or_blue = true;
 uniform bool cylinder_or_cube = true;
 uniform float dither_int = 30.0;
@@ -126,7 +129,16 @@ void fragment() {
     
     // thresh by the luminance against the bayer matrix
     float dithered = step(threshold, luma_adj);
-    ALBEDO = vec3(dithered);
+	
+	// do color replacement for palette swaps
+	vec3 color_out;
+	if (dithered < 0.5) {
+		color_out = color_dark;
+	} else {
+		color_out = color_light;
+	}
+	
+    ALBEDO = color_out;
     
     // test for looking at scene
     //COLOR.rgb = texture(screen_texture, SCREEN_UV).rgb;

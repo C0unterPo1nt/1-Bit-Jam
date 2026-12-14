@@ -19,15 +19,20 @@ bus = &"Music"
 
 [node name="RunPlayer" type="AudioStreamPlayer" parent="." unique_id=1483182670]
 stream = ExtResource("3_83gxa")
+bus = &"SFX"
 
 [node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1898935241]
 stream = ExtResource("4_uvba2")
+bus = &"SFX"
 
 [node name="BoostPlayer" type="AudioStreamPlayer" parent="." unique_id=1933161917]
 stream = ExtResource("5_vv31j")
+bus = &"SFX"
 
 [node name="DiePlayer" type="AudioStreamPlayer" parent="." unique_id=1538112388]
 stream = ExtResource("6_rh2me")
+bus = &"SFX"
 
 [node name="SuccessPlayer" type="AudioStreamPlayer" parent="." unique_id=1302417322]
 stream = ExtResource("7_78vk3")
+bus = &"SFX"
