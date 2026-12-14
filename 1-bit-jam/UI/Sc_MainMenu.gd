@@ -8,6 +8,7 @@ signal start_game_pressed
 @onready var tab_container: TabContainer = $TabContainer
 @onready var credits_back_button: Button = $TabContainer/Credits/ButtonContainer/BackButton
 @onready var settings_back_button: Button = $TabContainer/Settings/ButtonContainer/BackButton
+@onready var dismiss_intro_popup: Button = $TabContainer/PreGameScreen/StartButton
 
 
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _ready() -> void:
 	settings_button.pressed.connect(switch_to_settings)
 	credits_back_button.pressed.connect(switch_to_home)
 	settings_back_button.pressed.connect(switch_to_home)
+	dismiss_intro_popup.pressed.connect(switch_to_home)
 
 
 func switch_to_home():

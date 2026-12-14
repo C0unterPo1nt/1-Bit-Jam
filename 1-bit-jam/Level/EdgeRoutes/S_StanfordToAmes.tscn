@@ -33,7 +33,7 @@ transform = Transform3D(0.9998086, -0.0034371198, -0.019260198, 1.6298146e-09, 0
 size = Vector3(28.43, 2, 38.02)
 
 [node name="DynamicPlatform9" parent="." unique_id=1117899108 instance=ExtResource("2_rhutg")]
-transform = Transform3D(0.99221486, 0.12306962, -0.019071665, -0.11576809, 0.9679114, 0.2230365, 0.045908697, -0.21909222, 0.97462356, 4.0871463, 29.399353, -188.19498)
+transform = Transform3D(0.9981777, 0.048581786, -0.035794154, -0.04736133, 0.9982924, 0.034189492, 0.037394024, -0.03243203, 0.99877423, 3.42914, 28.602528, -154.56871)
 size = Vector3(20.975, 2, 24.075)
 
 [node name="DynamicPlatform4" parent="." unique_id=745810269 instance=ExtResource("2_rhutg")]

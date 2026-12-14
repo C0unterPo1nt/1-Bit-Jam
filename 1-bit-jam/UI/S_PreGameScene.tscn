@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cb1c713ktwem6"]
+
+[ext_resource type="Theme" uid="uid://diyxkdb7vd6yg" path="res://UI/T_MenuTheme.tres" id="1_olm7d"]
+
+[node name="PreGameScreen" type="Control" unique_id=246232617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1741198971]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="HypeText" type="Label" parent="." unique_id=1996097358]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -363.5
+offset_top = -24.5
+offset_right = 363.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_olm7d")
+theme_override_font_sizes/font_size = 32
+text = "In late 1969, scientists developed new technology that would not just connect two computers, 
+but create a scalable network to share information. This was ARPANET."
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=445757815]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme = ExtResource("1_olm7d")
+theme_override_font_sizes/font_size = 93
+text = "Enter"
