@@ -529,6 +529,6 @@ transform = Transform3D(-0.19997545, 0.14829853, -0.6719269, 0.10305965, 0.69828
 transform = Transform3D(0.017251119, -0.11518954, -0.70703757, 0.22226852, 0.67319864, -0.104253344, 0.6810047, -0.21680266, 0.051937163, 411.3386, -56.874424, -230.65295)
 
 [node name="ObDish" type="MeshInstance3D" parent="." unique_id=1485364093]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -171.25543, 374.35596, -111.844086)
+transform = Transform3D(38.38293, 0, -47.230183, 0, 60.86, 0, 47.230183, 0, 38.38293, 170.92609, 0, -1259.7744)
 mesh = ExtResource("36_cjqkq")
 surface_material_override/1 = SubResource("ShaderMaterial_hk8ul")
