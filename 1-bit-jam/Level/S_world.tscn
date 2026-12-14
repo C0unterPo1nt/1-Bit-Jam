@@ -38,6 +38,8 @@
 [ext_resource type="Material" uid="uid://clgyniuu6c4m6" path="res://Materials/Surface/M_Grey25.tres" id="30_1yj2t"]
 [ext_resource type="Material" uid="uid://j12rsaiaun3y" path="res://Materials/Surface/M_Grey75.tres" id="31_nxmur"]
 [ext_resource type="PackedScene" uid="uid://l0qh3yx4vw1g" path="res://S_ServerArch.tscn" id="34_iogdx"]
+[ext_resource type="ArrayMesh" uid="uid://domwji0b0y8nd" path="res://Models/OBJ/Ob_Dish.obj" id="36_cjqkq"]
+[ext_resource type="Shader" uid="uid://dqevoq146w23m" path="res://Materials/Surface/Dish.gdshader" id="37_prvat"]
 
 [sub_resource type="Environment" id="Environment_wq7lk"]
 fog_enabled = true
@@ -73,6 +75,15 @@ font_size = 31
 
 [sub_resource type="LabelSettings" id="LabelSettings_66n6t"]
 font_size = 74
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hk8ul"]
+render_priority = 0
+shader = ExtResource("37_prvat")
+shader_parameter/modelColor = Color(0, 0, 0, 1)
+shader_parameter/wireframeColor = Color(1, 1, 1, 1)
+shader_parameter/width = 1.798000085405
+shader_parameter/modelOpacity = 0.0
+shader_parameter/filtered = false
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
 font_size = 203
@@ -602,4 +613,8 @@ transform = Transform3D(-0.19997545, 0.14829853, -0.6719269, 0.10305965, 0.69828
 [node name="ServerArch2" parent="." unique_id=404696754 instance=ExtResource("34_iogdx")]
 transform = Transform3D(0.017251119, -0.11518954, -0.70703757, 0.22226852, 0.67319864, -0.104253344, 0.6810047, -0.21680266, 0.051937163, 411.3386, -56.874424, -230.65295)
 
+[node name="ObDish" type="MeshInstance3D" parent="." unique_id=1485364093]
+transform = Transform3D(38.38293, 0, -47.230183, 0, 60.86, 0, 47.230183, 0, 38.38293, 170.92609, 0, -1259.7744)
+mesh = ExtResource("36_cjqkq")
+surface_material_override/1 = SubResource("ShaderMaterial_hk8ul")
 [connection signal="done" from="UserInterface/IntroSequence" to="." method="_on_transmission_control_done"]
