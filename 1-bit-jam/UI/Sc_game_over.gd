@@ -1,9 +1,12 @@
 extends Control
 
 @onready var game_over_label = $GameOverLabel
-@export var enemy:Enemy
-@export var destination_node_manager:DestinationNodeManager
-@export var world:World
+@export var enemy: Enemy
+@export var destination_node_manager: DestinationNodeManager
+@export var world: World
+@export var intro_sequence: Control
+@export var player: Player
+
 
 func display_gameover(score):
 	visible = true
@@ -19,6 +22,7 @@ func display_gameover(score):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+
 func restart_game():
 	visible = false
 	var tree = get_tree()
@@ -28,9 +32,11 @@ func restart_game():
 	world.teleport_player("ucsb")
 	var bus_index = AudioServer.get_bus_index("Music")
 	AudioServer.set_bus_effect_enabled(
-	bus_index,
-	0,
-	!AudioServer.is_bus_effect_enabled(bus_index, 0),
+		bus_index,
+		0,
+		!AudioServer.is_bus_effect_enabled(bus_index, 0),
 	)
-	
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	intro_sequence.start()
+
 	print("Insert more restart code here")
