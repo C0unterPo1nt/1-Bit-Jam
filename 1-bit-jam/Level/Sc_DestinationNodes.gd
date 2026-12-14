@@ -2,6 +2,7 @@ class_name DestinationNodeManager extends Node3D
 
 var active_node: DestinationNodeGoal
 
+@export var starting_node: DestinationNodeGoal
 @export var destination_label: Label
 @export var score_label: Label
 
@@ -9,10 +10,14 @@ var distance_to_location: float
 var delivery_start_timestamp: int
 var score: int
 
-
 func _ready() -> void:
-	pick_new()
+	start_game()
 
+func start_game():
+	active_node = starting_node
+	score = 0
+	score_label.text = "Score//" + str(score)
+	pick_new()
 
 func pick_new():
 	var previous_node_location: Vector3 = global_position
