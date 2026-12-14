@@ -113,9 +113,8 @@ transform = Transform3D(6000, 0, 0, 0, 1, 0, 0, 0, 6000, 580.42285, 0, -340.5904
 visible = false
 mesh = SubResource("PlaneMesh_wq7lk")
 
-[node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("starting_node", "destination_label", "score_label")]
+[node name="DestinationNodeManager" type="Node3D" parent="." unique_id=1510021246 node_paths=PackedStringArray("destination_label", "score_label")]
 script = ExtResource("4_d2dsd")
-starting_node = NodePath("DestinationNodeGoalUCSB")
 destination_label = NodePath("../UserInterface/HUD/TopRow/Destination/DestinationLabel")
 score_label = NodePath("../UserInterface/HUD/TopRow/Glyphs/ScoreLabel")
 
